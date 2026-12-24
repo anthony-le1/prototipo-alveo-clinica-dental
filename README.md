@@ -2,13 +2,17 @@
 
 Sistema web para clínicas dentales: **sitio público con agenda en línea**, **panel clínico** (agenda, pacientes, odontograma, presupuestos e insumos) y **agente de WhatsApp**.
 
-**Estado:** prototipo visual terminado · sistema en diseño, todavía sin construir · **Actualizado:** 2026-12-24
+**Estado:** prototipo visual terminado · la construcción todavía no empieza; esta guía se completa primero · **Actualizado:** 2026-12-24
 
 ![Portada de Alveo](docs/portada.jpg)
 
 **Stack:** Next.js (App Router) · TypeScript · Tailwind · shadcn/ui · Supabase (PostgreSQL, RLS, Auth, Storage, Edge Functions) · Vercel
 
-## Documentación
+## Contenido
+
+[Qué resuelve](#qué-resuelve) · [Pilares](#pilares) · [Diseño](#diseño) · [Arquitectura](#arquitectura) · [Tecnologías](#tecnologías) · [Módulos](#módulos) · [Roles](#roles) · [Modelo de datos](#modelo-de-datos) · [Seguridad](#seguridad-y-datos-personales) · [Costos](#ambientes-y-costos) · [Plan](#plan-de-construcción)
+
+**En archivos aparte**
 
 - [Base de datos](docs/BASE-DE-DATOS.md): tablas, reglas, permisos y funciones
 - [Decisiones](docs/DECISIONES.md): qué se propone, por qué y qué falta preguntar
@@ -27,6 +31,201 @@ Hoy la agenda se lleva en cuaderno o por WhatsApp: hay dobles reservas, paciente
 3. **El odontograma guarda historia.** Cada visita crea una versión; las anteriores no se modifican.
 4. **Listo para más de un cliente.** Toda tabla de negocio lleva `negocio_id`. Aunque se empiece con una sola clínica, queda listo para vender el mismo sistema a otra.
 5. **Nada se borra.** Los registros se desactivan o se anulan con motivo. La excepción es el derecho de eliminación de datos personales, que se anonimizan.
+
+## Diseño
+
+> El prototipo es la referencia visual. Esta sección describe cómo es hoy y se actualiza cuando algo cambie. Si no coinciden, manda lo que diga el [registro de cambios](#registro-de-cambios-de-diseño); si el cambio no está anotado, manda el prototipo.
+
+![Animación de la portada de Alveo](docs/pantallas/animacion.gif)
+
+El GIF va a 5 cuadros por segundo para que pese poco; en el prototipo el movimiento es fluido.
+
+**Estilo:** Minimalismo editorial, claro y clínico. Transmite calma: marfil, azul verdoso y mucho aire. Nada de blanco de hospital ni de sonrisas de catálogo.
+
+**Frase de portada:** Una sonrisa, sin **prisa.**
+
+### Color
+
+![Paleta de Alveo](docs/pantallas/paleta.svg)
+
+| Nombre | Valor | Dónde se usa |
+|---|---|---|
+| `fondo` | `#F6F4EF` | Fondo general, marfil |
+| `superficie` | `#E7EDEF` | Secciones alternas y piezas del odontograma |
+| `superficie-2` | `#DBE4E7` | Selección y bloques de la agenda |
+| `tinta` | `#141A18` | Texto, botón principal y pestaña activa |
+| `tinta-suave` | `#4C5651` | Texto secundario |
+| `línea` | `#CCD7DA` | Separadores |
+| `borde-control` | `#7A8C90` | Bordes de campos y botones |
+| `acento` | `#1E6A74` | Azul verdoso: enlaces, foco y selección |
+| `detalle` | `#B0714A` | Cobre: solo rótulos y cifras grandes |
+
+Contraste calculado con la fórmula de WCAG 2.2:
+
+| Uso | Colores | Contraste | Resultado |
+|---|---|---|---|
+| Texto | `#141A18` sobre `#F6F4EF` | 16,0:1 | Cumple para texto |
+| Texto secundario | `#4C5651` sobre `#F6F4EF` | 6,9:1 | Cumple para texto |
+| Botón principal | `#F6F4EF` sobre `#141A18` | 16,0:1 | Cumple para texto |
+| Acento | `#1E6A74` sobre `#F6F4EF` | 5,6:1 | Cumple para texto |
+| Detalle | `#B0714A` sobre `#F6F4EF` | 3,6:1 | Texto grande y detalles, no párrafos |
+| Borde de control | `#7A8C90` sobre `#F6F4EF` | 3,1:1 | Cumple para controles |
+
+### Tipografía
+
+| Uso | Familia | Peso | Medida |
+|---|---|---|---|
+| Título de portada | Inter | 300, con la palabra clave en 700 | `clamp(2.6rem, 7.4vw, 6.3rem)`, interlineado 1.02, espaciado −0.035em |
+| Títulos interiores y logotipo | Playfair Display | 400 y 500 | h1 `clamp(2.75rem, 6vw, 5rem)` · h2 `clamp(2rem, 4vw, 3.25rem)`, interlineado 1.1, espaciado −0.018em |
+| Texto, tablas y formularios | Inter | 400 y 500 | `1.0625rem`, interlineado 1.7; tablas `0.9375rem` |
+
+En el sistema se cargan con `next/font`, sin pedirlas a Google desde el navegador.
+
+### Formas y espacios
+
+| Elemento | Valor |
+|---|---|
+| Radio de botones, cajas y campos | 2 px |
+| Radio en la portada | Tarjeta de 20 px |
+| Botón de portada | Píldora, `999px` |
+| Espacio entre secciones | `clamp(72px, 10vw, 180px)` |
+| Retícula | 12 columnas, 24 px de separación |
+| Menú | 76 px de alto; transparente sobre la foto y con fondo al bajar |
+| Bordes | Líneas de 1 px; sin sombras dentro del sitio y del panel |
+| Cortes de pantalla | 1180, 980, 860, 640 y 520 px |
+
+### Portada
+
+Foto a pantalla completa de una paciente en consulta, con velo azul petróleo. Título abajo a la izquierda. A la derecha, tarjeta de cristal **Agenda en línea** con tratamiento, fecha y profesional: cada fila cambia al tocarla y el precio se actualiza.
+
+Tarjeta de cristal: degradado blanco de 20 % a 5 % sobre `rgba(14, 10, 7, 0.38)`, desenfoque de 22 px con saturación 1.6, borde blanco al 30 % y sombra `0 26px 60px`. Mide 268 px de ancho. Solo se usa sobre fotos.
+
+### Pantallas
+
+**Sitio público**
+
+| | |
+|---|---|
+| ![Especialidades de Alveo](docs/pantallas/02-especialidades.jpg)<br/>**Especialidades.** Tres servicios con foto y duración | ![Recorrido de Alveo](docs/pantallas/03-recorrido.jpg)<br/>**Recorrido.** Arcada de 32 piezas que se revisa y se trata |
+| ![Reserva de Alveo](docs/pantallas/04-reserva.jpg)<br/>**Reserva.** Tres pasos con horarios disponibles |  |
+
+**Panel de gestión**
+
+| | |
+|---|---|
+| ![Resumen de Alveo](docs/pantallas/05-panel-dash.jpg)<br/>**Resumen.** Indicadores, próximas citas y alertas | ![Agenda de Alveo](docs/pantallas/06-panel-agenda.jpg)<br/>**Agenda.** Un carril por sillón |
+| ![Pacientes de Alveo](docs/pantallas/07-panel-pac.jpg)<br/>**Pacientes.** Búsqueda, última visita y plan | ![Odontograma de Alveo](docs/pantallas/08-panel-clin.jpg)<br/>**Odontograma.** Notación FDI; se marca pieza por pieza |
+| ![Presupuestos de Alveo](docs/pantallas/09-panel-pres.jpg)<br/>**Presupuestos.** Vigencia y seguimiento | ![Insumos de Alveo](docs/pantallas/10-panel-inv.jpg)<br/>**Insumos.** Lote, nivel y consumo |
+
+El **recorrido** tiene cinco actos que avanzan con el desplazamiento: La primera consulta → El diagnóstico → El plan de tratamiento → El tratamiento → El alta. Una cifra a la izquierda cambia con cada acto.
+
+### Componentes
+
+| Componente | Cómo es |
+|---|---|
+| **Menú** | Logotipo a la izquierda, enlaces al centro e interruptor **Sitio / Panel** a la derecha |
+| **Botón principal y secundario** | Relleno sólido y solo borde; `0.875rem`, espaciado 0.08em, 16 × 32 px de relleno |
+| **Indicador** | Rótulo pequeño en mayúsculas, cifra en Playfair Display y nota debajo; separados por líneas |
+| **Tabla** | Encabezado de `0.625rem` en mayúsculas con espaciado 0.16em; filas con línea inferior |
+| **Estado** | Glifo y texto juntos, nunca solo color |
+| **Panel lateral** | Entra desde la derecha en 0,5 s, hasta 460 px de ancho, con acciones al pie |
+| **Menú del panel** | Columna fija a la izquierda, agrupada por área y con contadores |
+| **Fondo** | Dibujo lineal del rubro muy tenue detrás del contenido |
+| **Odontograma** | 32 piezas en dos arcadas; el hallazgo se distingue por forma y por fondo |
+
+### Movimiento
+
+| Qué se mueve | Cuándo | Cómo | Técnica |
+|---|---|---|---|
+| **Destello en la sonrisa** | Cada 6 s | Tres brillos, uno tras otro, de 0,9 s cada uno | Canvas · `js/portada-animada.js` |
+| **Título de portada** | Al cargar | Cada línea sube desde abajo en 1,05 s, con 0,16 s entre líneas | CSS |
+| **Tarjeta o barra de portada** | Al cargar | Sube 22 px y aparece en 1 s, a los 1,25 s | CSS |
+| **Foto de portada** | Al cargar | Acercamiento lento durante 22 s, una sola vez | CSS |
+| **Títulos de sección** | Al llegar a ellos | Suben palabra por palabra, con 42 ms entre palabras | JS + CSS |
+| **Recorrido** | Al desplazarse | La ilustración SVG avanza con el dedo o la rueda, sin tiempo fijo | JS + SVG |
+| **Desplazamiento** | Siempre | Suave, con inercia | Lenis |
+| **Botones y enlaces** | Al pasar el cursor | Cambio de fondo u opacidad en 0,3 s; el de portada sube 2 px | CSS |
+
+- **Curva:** `cubic-bezier(.22, 1, .36, 1)`: arranca rápido y frena suave.
+- **Movimiento reducido:** portada fija, sin destello, y título visible desde el inicio.
+- **Rendimiento:** la animación de la portada se detiene cuando sale de la pantalla.
+
+### Agente de WhatsApp
+
+| | |
+|---|---|
+| ![Alveo en celular](docs/pantallas/celular-portada.jpg) | ![Agente de WhatsApp de Alveo en celular](docs/pantallas/celular-whatsapp.jpg) |
+
+- **Posición:** abajo a la derecha. No oscurece ni tapa la página; el mismo botón abre y cierra.
+- **Botón:** círculo de 54 px, verde `#25D366`.
+- **Ventana:** 304 × 448 px como máximo, radio de 18 px; en celular, 276 px de ancho.
+- **Verde de WhatsApp** `#008069` en la cabecera y en los mensajes de la persona, con texto blanco.
+- **Colores de la marca** en el resto: fondo `#F8F7F3`, texto `#141A18`, mensajes del agente `#E7EDEF` y avisos urgentes `#8C3A2E`.
+- **Contenido:** menú con opciones y chat con respuestas por palabras clave.
+
+### Celular y accesibilidad
+
+- Se usa completo en celular: las columnas pasan a una y las tablas se desplazan dentro de su caja.
+- Todo se maneja con teclado, con foco visible.
+- Ningún estado depende solo del color: lleva texto o glifo.
+- Las animaciones decorativas no se anuncian a los lectores de pantalla.
+
+### Cómo pasa el diseño al sistema
+
+Estos son los valores del prototipo con los nombres que usa shadcn/ui. Van en `src/app/globals.css`:
+
+```css
+:root {
+  --background: #F6F4EF;
+  --foreground: #141A18;
+  --card: #F6F4EF;
+  --card-foreground: #141A18;
+  --popover: #F6F4EF;
+  --popover-foreground: #141A18;
+  --primary: #141A18;
+  --primary-foreground: #F6F4EF;
+  --secondary: #E7EDEF;
+  --secondary-foreground: #141A18;
+  --muted: #DBE4E7;
+  --muted-foreground: #4C5651;
+  --accent: #E7EDEF;
+  --accent-foreground: #141A18;
+  --border: #CCD7DA;
+  --input: #7A8C90;
+  --ring: #1E6A74;
+  --radius: 2px;
+
+  /* propios de la marca */
+  --marca-detalle: #B0714A;
+}
+```
+
+- Cada componente usa estas variables; ningún color se escribe suelto. Así, cambiar un tono es cambiar una línea.
+- Las animaciones en Canvas o WebGL se reutilizan como componentes de cliente que cargan después del texto. Lenis se conserva para el desplazamiento suave.
+- El panel no lleva animaciones de portada: ahí importa trabajar rápido.
+
+### Qué se mantiene y qué puede cambiar
+
+**Se mantiene**
+- La palabra clave destacada del título y su entrada por líneas.
+- Playfair Display para títulos interiores e Inter para lo demás.
+- Radios de 2 px dentro del sitio y del panel; formas redondeadas solo en la portada y en WhatsApp.
+- Mucho aire, líneas finas y sin sombras en tablas y cajas.
+- El destello discreto: es un detalle, no un efecto protagonista.
+
+**Puede cambiar**
+- Fotos, textos, precios y datos de ejemplo: hoy son ficticios.
+- Nombre, logotipo y color de acento, cuando exista una marca real.
+- Orden de las secciones y cantidad de módulos visibles, según lo que contrate el cliente.
+- Las tablas en celular: pueden pasar a tarjetas si las pruebas con usuarios lo piden.
+
+### Registro de cambios de diseño
+
+Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
+
+| Fecha | Cambio | Motivo |
+|---|---|---|
+| 2026-12-24 | Se documenta el diseño del prototipo | Punto de partida |
 
 ## Arquitectura
 
@@ -119,7 +318,7 @@ sequenceDiagram
 | Necesidad | Herramienta | Por qué |
 |---|---|---|
 | Sitio y panel | Next.js + TypeScript | Un solo lenguaje, buen SEO y vista previa al compartir por WhatsApp |
-| Estilos | Tailwind CSS + shadcn/ui | Los colores del prototipo pasan a variables del tema |
+| Estilos | Tailwind CSS + shadcn/ui | Los valores del [diseño](#cómo-pasa-el-diseño-al-sistema) pasan a variables del tema |
 | Datos en el panel | supabase-js + TanStack Query | Caché, reintentos y estados de carga |
 | Formularios | React Hook Form + Zod | La misma validación en el navegador y en el servidor |
 | Base de datos | PostgreSQL en Supabase | Permisos por fila y restricciones que impiden cruces |
@@ -259,7 +458,7 @@ Hoy la raíz contiene el prototipo. En la S0 se mueve a `docs/prototipo/` y qued
 | S6 · WhatsApp y recordatorios | Agente y aviso 24 h antes | Sin recordatorios duplicados |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
 
-Las fechas se definen cuando un cliente confirme. Hasta entonces solo se usan datos ficticios.
+**Este plan no ha empezado.** Se activa cuando Anthony lo decida o un cliente confirme; antes se revisa el diseño y las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
 
 **Fuera de la versión 1:** facturación electrónica, pagos en línea y aplicación móvil nativa.
 
