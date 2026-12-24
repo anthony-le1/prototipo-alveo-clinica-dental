@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alveo — Suite clínica para odontología</title>
+<meta name="claude:search" content="Prototipo de sitio y panel para una clínica dental: agenda en línea, odontograma, presupuestos y agente de WhatsApp de demostración. Portada de foto completa con tarjeta de reserva.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;700;800&display=swap">
+<script>document.documentElement.className='js';</script>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- iconografía de línea (1px), sin emojis -->
+<div class="bgfx" aria-hidden="true">
+  <div class="sky day"></div>
+  <div class="sky dusk" id="skyDusk"></div>
+  <div class="far" id="bgFar"><svg viewBox="0 0 1600 500" fill="none" stroke="#9FB3A8" stroke-width="1" opacity=".8">
+    <path d="M-40 460C160 180 420 60 800 60s640 120 840 400"/>
+    <path d="M-40 500C180 240 440 130 800 130s620 110 840 370" opacity=".7"/>
+    <path d="M60 500C240 300 480 210 800 210s560 90 740 290" opacity=".5"/>
+  </svg></div>
+  <div class="near" id="bgNear"><svg viewBox="0 0 1600 260" fill="none" stroke="#7E8C84" stroke-width="1.2" opacity=".5">
+    <path d="M0 260C200 120 460 50 800 50s600 70 800 210"/>
+    <g opacity=".6"><path d="M240 150v40M480 96v40M800 74v40M1120 96v40M1360 150v40"/></g>
+  </svg></div>
+  <div class="grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-arch" viewBox="0 0 24 24"><path d="M3 15c0-7 4-11 9-11s9 4 9 11"/><path d="M7 14v4M12 12v6M17 14v4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#">Alveo</a>
+    <nav class="navl" id="navl" aria-label="Secciones">
+      <a href="#especialidades">Especialidades</a>
+      <a href="#reserva">Reservar</a>
+      <a href="#recorrido">El recorrido</a>
+    </nav>
+    <div class="vswitch" role="tablist" aria-label="Cambiar de vista">
+      <button role="tab" id="t-site" aria-selected="true" aria-controls="v-site">Sitio</button>
+      <button role="tab" id="t-app" aria-selected="false" aria-controls="v-app">Panel</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════ SITIO ══════════════════════ -->
+<main id="v-site" class="view active" role="tabpanel" aria-labelledby="t-site">
+
+  <section class="hero cov cov-a cov-bottom go" style="--tint:6,26,30">
+    <div class="hero-media">
+      <img class="hero-img" src="img/hero.webp" alt="Atención odontológica en consultorio">
+      <style>
+        /* Arcada superior e inferior que respiran; barrido de escaner que las recorre */
+        @keyframes al-jaw{0%,100%{transform:translateY(6px)}50%{transform:translateY(-20px)}}
+        @keyframes al-scan{0%{transform:translateX(-120px);opacity:0}12%{opacity:.7}78%{opacity:.7}100%{transform:translateX(1720px);opacity:0}}
+        @keyframes al-pulse{0%,100%{opacity:.2;r:5}50%{opacity:.8;r:8}}
+        .al-jaw{animation:al-jaw 6.4s cubic-bezier(.45,0,.55,1) infinite}
+        .al-scan{animation:al-scan 9s linear infinite}
+        .al-dot{animation:al-pulse 4.6s ease-in-out infinite}
+        .al-dot.b{animation-delay:1.5s}
+        .al-dot.c{animation-delay:3s}
+      </style>
+      <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <g id="al-arch" stroke="#1E6A74" stroke-width="1.1">
+            <path d="M630 560A170 170 0 01970 560" opacity=".5"/>
+            <path d="M664 560A136 136 0 01936 560" opacity=".28"/>
+            <g opacity=".85">
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(-78 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(-65 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(-52 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(-39 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(-26 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(-13 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(13 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(26 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(39 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(52 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(65 800 560)"/>
+              <rect x="786" y="364" width="28" height="34" rx="4" transform="rotate(78 800 560)"/>
+            </g>
+          </g>
+        </defs>
+        <g stroke="#1E6A74" opacity=".16"><path d="M0 120h1600M0 620h1600"/><path d="M1060 0v700" opacity=".6"/></g>
+        <g transform="translate(260,-150)"><g class="al-jaw"><use href="#al-arch"/></g></g>
+        <g transform="translate(260,1090) scale(1,-1)"><g class="al-jaw"><use href="#al-arch"/></g></g>
+        <g fill="#B0714A">
+          <circle class="al-dot" cx="1096" cy="330" r="6"/>
+          <circle class="al-dot b" cx="1264" cy="292" r="6"/>
+          <circle class="al-dot c" cx="1182" cy="548" r="6"/>
+        </g>
+        <g class="al-scan"><rect x="0" y="80" width="2" height="560" fill="#1E6A74"/></g>
+      </svg>
+    </div>
+    <div class="hero-overlay" aria-hidden="true" style="background:linear-gradient(180deg,rgba(6,26,30,.7) 0%,rgba(6,26,30,0) 22%),linear-gradient(0deg,rgba(6,26,30,.9) 0%,rgba(6,26,30,.45) 38%,rgba(6,26,30,0) 72%)"></div>
+    <div class="wrap cv">
+      <div class="cv-copy"><h1 class="cv-h"><span class="ln"><i style="--i:0">Una sonrisa,</i></span><span class="ln"><i style="--i:1">sin <b>prisa.</b></i></span></h1><p class="cv-p">Tu cita, tu doctor y tu historial en un solo lugar.</p></div>
+      <aside class="cv-card" aria-label="Agenda en línea"><p class="cv-k">Tu primera visita</p><h2 class="cv-t">Agenda en línea</h2><div class="cv-rows"><button type="button" class="cv-row" data-opts="Valoración|Limpieza|Blanqueamiento" data-prices="35|45|120" aria-label="Cambiar tratamiento"><span>Tratamiento</span><span class="v" aria-live="polite">Valoración</span></button><button type="button" class="cv-row" data-opts="Mar 10 dic · 09:30|Mié 11 dic · 11:00|Jue 12 dic · 16:30" aria-label="Cambiar fecha"><span>Fecha</span><span class="v" aria-live="polite">Mar 10 dic · 09:30</span></button><button type="button" class="cv-row" data-opts="Dra. Vega|Dr. Salazar" aria-label="Cambiar con"><span>Con</span><span class="v" aria-live="polite">Dra. Vega</span></button></div><div class="cv-pr"><b>$35</b><span>por sesión</span></div><a class="cv-btn" href="#reserva">Agendar cita <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></aside>
+    </div>
+  </section>
+
+
+
+
+
+  <hr class="rule">
+
+  <section class="band" id="especialidades">
+    <div class="wrap">
+      <div class="g12" style="margin-bottom:56px">
+        <div class="c6"><p class="eyebrow rv">Especialidades</p><h2 class="rv" style="margin-top:20px">Un flujo por cada tipo de atención</h2></div>
+        <div class="c5 off1 rv" style="align-self:end"><p class="small soft">Cada especialidad define sus tiempos de sillón, sus insumos y su ficha. El sistema los reserva por usted.</p></div>
+      </div>
+      <div class="cards">
+        <article class="card rv">
+          <div class="frame"><img src="img/c1.webp" alt="Modelo dental con instrumental de profilaxis" loading="lazy"></div>
+          <span class="idx" style="margin-top:22px">01</span><h3 style="margin-top:6px">Odontología general</h3>
+          <p>Profilaxis, resinas y controles con odontograma versionado en cada visita.</p>
+        </article>
+        <article class="card rv">
+          <div class="frame"><img src="img/c2.webp" alt="Instrumental de ortodoncia sobre bandeja" loading="lazy"></div>
+          <span class="idx" style="margin-top:22px">02</span><h3 style="margin-top:6px">Ortodoncia</h3>
+          <p>Planes por fases, control de arcos y comparación fotográfica entre citas.</p>
+        </article>
+        <article class="card rv">
+          <div class="frame"><img src="img/c3.webp" alt="Pieza dental y espejo de exploración" loading="lazy"></div>
+          <span class="idx" style="margin-top:22px">03</span><h3 style="margin-top:6px">Implantología</h3>
+          <p>Trazabilidad de lote, consentimientos firmados y seguimiento posquirúrgico.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+
+  <!-- ══ El recorrido: la arcada se revisa, se marca y se trata con el scroll ══ -->
+  <section class="acts" id="recorrido" aria-label="Recorrido clínico">
+    <div class="acts-sticky">
+      <div class="actprog"><i id="actProg"></i></div>
+      <div class="scene" id="scene" role="img" aria-label="Arcada completa que se revisa, se marca y se trata al avanzar la página">
+        <svg viewBox="0 0 1200 800" fill="none">
+          <g id="scArch"></g>
+          <g id="scScan"></g>
+        </svg>
+      </div>
+      <div class="hud">
+        <div class="wrap">
+          <div class="day"><small>Piezas registradas</small><span id="scCount">00</span></div>
+          <div class="fases" id="scFases"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acts-track">
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Primer acto</span><h3>La primera consulta</h3>
+      <p>Treinta y dos piezas entran al sistema con notación FDI.</p>
+      <div class="mt"><span class="tag ring">Ficha abierta</span><span class="tag">32 piezas</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Segundo acto</span><h3>El diagnóstico</h3>
+      <p>El profesional recorre la arcada y marca lo que encuentra.</p>
+      <div class="mt"><span class="tag on">5 hallazgos</span><span class="tag">Superficie por pieza</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Tercer acto</span><h3>El plan de tratamiento</h3>
+      <p>De las marcas sale el plan, y del plan sale el presupuesto con el tarifario de la clínica.</p>
+      <div class="mt"><span class="tag on">$1.080</span><span class="tag">5 procedimientos</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Cuarto acto</span><h3>El tratamiento</h3>
+      <p>Cada cita cierra una pieza y descuenta sus insumos del stock.</p>
+      <div class="mt"><span class="tag on">4 resinas</span><span class="tag">1 implante</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Quinto acto</span><h3>El alta</h3>
+      <p>Plan cerrado, saldo en cero y control agendado a los seis meses.</p>
+      <div class="mt"><span class="tag on">Plan completado</span><span class="tag">Control en 6 meses</span></div>
+    </div></div></article>
+    </div>
+  </section>
+
+  <section class="band" id="reserva" style="background:var(--surface);border-top:1px solid var(--line)">
+    <div class="wrap g12">
+      <div class="c5 stack-l">
+        <p class="eyebrow rv">Reserva en línea</p>
+        <h2 class="rv">Tres pasos y la cita queda en la agenda</h2>
+        <p class="lead rv">El mismo motor de disponibilidad que usa su recepción. Si el sillón está ocupado, el horario no aparece: cero dobles reservas.</p>
+        <div class="row wr rv" style="gap:1.5rem">
+          <span class="tag ring">Confirmación por WhatsApp</span>
+          <span class="tag">Recordatorio 24 h antes</span>
+        </div>
+      </div>
+      <div class="c6 off1 rv">
+        <div class="book">
+          <div class="book-h">
+            <span class="xs" style="letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)">Nueva cita</span>
+            <span class="bs" id="bs" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+          </div>
+          <div class="book-b" id="bookBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <span class="logo">Alveo</span>
+          <p class="small soft" style="margin-top:16px;max-width:34ch">Prototipo interactivo de suite clínica dental. Marca, pacientes y cifras ficticias, creados para demostración comercial.</p>
+        </div>
+        <div><h4>Producto</h4><ul>
+          <li><a class="quiet" href="#especialidades">Especialidades</a></li>
+          <li><a class="quiet" href="#clinico">Odontograma</a></li>
+          <li><a class="quiet" href="#reserva">Agenda en línea</a></li></ul></div>
+        <div><h4>Operación</h4><ul>
+          <li><a class="quiet" href="#" data-go="dash">Panel clínico</a></li>
+          <li><a class="quiet" href="#" data-go="agenda">Agenda</a></li>
+          <li><a class="quiet" href="#" data-go="clin">Registro clínico</a></li></ul></div>
+        <div><h4>Contacto</h4><ul><li>Quito, Ecuador</li><li>hola@alveo.demo</li><li>+593 00 000 0000</li></ul></div>
+      </div>
+      <div class="colofon">
+        <span>Prototipo · diciembre 2026</span>
+        <span>Paleta: variante clara</span>
+        <span>Playfair Display · Inter</span>
+        <span style="margin-left:auto">Sin datos reales de pacientes</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ══════════════════════ PANEL ══════════════════════ -->
+<div id="v-app" class="view" role="tabpanel" aria-labelledby="t-app">
+<div class="app">
+  <aside class="side" aria-label="Módulos">
+    <div class="grp">Operación</div>
+    <button class="mi" data-m="dash" aria-current="page"><svg><use href="#i-grid"/></svg> Resumen</button>
+    <button class="mi" data-m="agenda"><svg><use href="#i-cal"/></svg> Agenda <span class="c" id="cApt">0</span></button>
+    <button class="mi" data-m="pac"><svg><use href="#i-user"/></svg> Pacientes <span class="c" id="cPac">0</span></button>
+    <div class="grp">Clínico</div>
+    <button class="mi" data-m="clin"><svg><use href="#i-arch"/></svg> Odontograma</button>
+    <button class="mi" data-m="pres"><svg><use href="#i-doc"/></svg> Presupuestos</button>
+    <div class="grp">Recursos</div>
+    <button class="mi" data-m="inv"><svg><use href="#i-box"/></svg> Insumos</button>
+    <button class="mi" data-m="cfg"><svg><use href="#i-gear"/></svg> Configuración</button>
+  </aside>
+
+  <section class="main">
+
+    <!-- Resumen -->
+    <div class="mod active" id="m-dash">
+      <div class="ph">
+        <div><h2 style="font-size:clamp(1.75rem,3vw,2.5rem)">Resumen del día</h2>
+          <div class="sub">Jueves 3 de diciembre · sede Norte · 3 sillones activos</div></div>
+        <div class="acts">
+          <button class="btn btn-2 btn-s" data-goto="agenda">Ver agenda</button>
+          <button class="btn btn-1 btn-s" data-newapt>Nueva cita</button>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Citas de hoy</div><div class="v" id="kApt">—</div><div class="d">4 confirmadas · 1 por confirmar</div></div>
+        <div class="kpi"><div class="l">Ocupación de sillones</div><div class="v" id="kOcc">—</div><div class="d">meta 80%</div><div class="meter"><i id="kOccBar" style="width:0"></i></div></div>
+        <div class="kpi"><div class="l">Facturado del mes</div><div class="v">$18.420</div><div class="d">+12,4% frente a noviembre</div></div>
+        <div class="kpi"><div class="l">Tasa de ausencia</div><div class="v">6,2%</div><div class="d">−68% desde los recordatorios</div></div>
+      </div>
+
+      <div class="cols2" style="margin-top:var(--gut)">
+        <div class="box">
+          <header><h3 style="font-size:1.125rem">Próximas atenciones</h3><div class="acts"><span class="tag on">En vivo</span></div></header>
+          <table><thead><tr><th>Hora</th><th>Paciente</th><th>Procedimiento</th><th>Sillón</th><th>Estado</th></tr></thead>
+          <tbody id="tbNext"></tbody></table>
+        </div>
+        <div class="box">
+          <header><h3 style="font-size:1.125rem">Requiere atención</h3></header>
+          <div class="pad">
+            <div class="dl"><dt>Insumos</dt><dd>Anestésico lidocaína 2% bajo el mínimo: 8 cartuchos.</dd></div>
+            <div class="dl"><dt>Cobro</dt><dd>Presupuesto PR-0042 vencido hace 5 días, $380 pendientes.</dd></div>
+            <div class="dl"><dt>Agenda</dt><dd>Sillón 3 con dos horas libres entre 14:00 y 16:00.</dd></div>
+            <div class="dl" style="border-bottom:0"><dt>Esterilización</dt><dd>Ciclo de autoclave 128 validado con control biológico.</dd></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agenda -->
+    <div class="mod" id="m-agenda">
+      <div class="ph">
+        <div><h2 style="font-size:clamp(1.75rem,3vw,2.5rem)">Agenda</h2>
+          <div class="sub">Clic en un espacio libre para reservar; clic en una cita para abrir el detalle</div></div>
+        <div class="acts"><button class="btn btn-1 btn-s" data-newapt>Nueva cita</button></div>
+      </div>
+      <div class="ag" id="ag"></div>
+      <div class="row wr" style="margin-top:20px;gap:1.75rem">
+        <span class="tag on">Confirmada</span>
+        <span class="tag">Primera vez</span>
+        <span class="tag ring">Por confirmar</span>
+      </div>
+    </div>
+
+    <!-- Pacientes -->
+    <div class="mod" id="m-pac">
+      <div class="ph">
+        <div><h2 style="font-size:clamp(1.75rem,3vw,2.5rem)">Pacientes</h2>
+          <div class="sub">Seleccione un paciente para abrir su ficha y su odontograma</div></div>
+        <div class="acts">
+          <input class="srch" id="q" placeholder="Buscar por nombre o cédula" aria-label="Buscar paciente">
+          <button class="btn btn-1 btn-s" data-note="Formulario de nuevo paciente abierto">Nuevo</button>
+        </div>
+      </div>
+      <div class="box"><table>
+        <thead><tr><th>Paciente</th><th>Documento</th><th>Última visita</th><th>Plan abierto</th><th>Saldo</th><th></th></tr></thead>
+        <tbody id="tbPac"></tbody></table></div>
+    </div>
+
+    <!-- Odontograma -->
+    <div class="mod" id="m-clin">
+      <div class="ph">
+        <div><h2 style="font-size:clamp(1.75rem,3vw,2.5rem)">Odontograma</h2>
+          <div class="sub">Notación FDI · elija un estado y marque las piezas</div></div>
+        <div class="acts">
+          <select class="sel" id="selPac" aria-label="Paciente"></select>
+          <button class="btn btn-2 btn-s" id="bClear">Limpiar</button>
+          <button class="btn btn-1 btn-s" id="bSave">Guardar plan</button>
+        </div>
+      </div>
+      <div class="odo">
+        <div class="box">
+          <header><h3 id="odoName" style="font-size:1.125rem">—</h3>
+            <div class="acts"><button class="tag ring" id="b3d">Vista 3D · reservada</button></div></header>
+          <div class="arch">
+            <div class="quad" id="qUp" role="group" aria-label="Arcada superior"></div>
+            <div class="mid">Arcada</div>
+            <div class="quad" id="qLow" role="group" aria-label="Arcada inferior"></div>
+          </div>
+        </div>
+        <div class="stack" style="--sp:0">
+          <div class="box">
+            <header><h3 style="font-size:1rem">Estados clínicos</h3></header>
+            <div class="pad" id="pal" style="padding-block:8px"></div>
+          </div>
+          <div class="box plan" style="margin-top:var(--gut)">
+            <header><h3 style="font-size:1rem">Plan sugerido</h3><div class="acts"><span class="xs soft" id="pCount">0 ítems</span></div></header>
+            <div class="pad">
+              <ul id="pList"></ul>
+              <div class="tot"><span class="xs soft" style="text-transform:uppercase;letter-spacing:.14em">Total estimado</span><span class="v" id="pTotal">$0</span></div>
+              <button class="btn btn-1 btn-s" style="width:100%;margin-top:20px" id="bQuote">Generar presupuesto</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Presupuestos -->
+    <div class="mod" id="m-pres">
+      <div class="ph">
+        <div><h2 style="font-size:clamp(1.75rem,3vw,2.5rem)">Presupuestos</h2>
+          <div class="sub">Generados desde el odontograma, con vigencia y seguimiento</div></div>
+        <div class="acts"><button class="btn btn-2 btn-s" data-goto="clin">Ir al odontograma</button></div>
+      </div>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi"><div class="l">En seguimiento</div><div class="v" id="kqO">—</div><div class="d">vigencia 30 días</div></div>
+        <div class="kpi"><div class="l">Monto propuesto</div><div class="v" id="kqA">—</div><div class="d">sin impuestos</div></div>
+        <div class="kpi"><div class="l">Aceptación</div><div class="v">64%</div><div class="d">+9 puntos con pago en cuotas</div></div>
+      </div>
+      <div class="box" style="margin-top:var(--gut)"><table>
+        <thead><tr><th>Código</th><th>Paciente</th><th>Ítems</th><th>Monto</th><th>Estado</th><th>Emitido</th></tr></thead>
+        <tbody id="tbQ"></tbody></table></div>
+    </div>
+
+    <!-- Insumos -->
+    <div class="mod" id="m-inv">
+      <div class="ph">
+        <div><h2 style="font-size:clamp(1.75rem,3vw,2.5rem)">Insumos clínicos</h2>
+          <div class="sub">Consumo descontado al cerrar cada procedimiento</div></div>
+        <div class="acts"><button class="btn btn-1 btn-s" data-note="Orden de compra generada con 2 insumos críticos">Orden de compra</button></div>
+      </div>
+      <div class="box"><table>
+        <thead><tr><th>Insumo</th><th>Lote</th><th>Stock</th><th>Nivel</th><th>Consumo mensual</th><th>Estado</th></tr></thead>
+        <tbody id="tbInv"></tbody></table></div>
+    </div>
+
+    <!-- Configuración -->
+    <div class="mod" id="m-cfg">
+      <div class="ph">
+        <div><h2 style="font-size:clamp(1.75rem,3vw,2.5rem)">Configuración</h2>
+          <div class="sub">Tokens del sistema, integraciones y hoja de ruta 3D</div></div>
+      </div>
+      <div class="cols2">
+        <div class="box">
+          <header><h3 style="font-size:1rem">Tokens de diseño · variante clara</h3></header>
+          <div class="pad">
+            <div class="tok" id="tok"></div>
+            <p class="small soft" style="margin-top:20px">Los tres prototipos comparten escala tipográfica, retícula, radios de 2 px y lenguaje de movimiento. Solo cambia la paleta del rubro.</p>
+          </div>
+        </div>
+        <div class="box">
+          <header><h3 style="font-size:1rem">Integraciones y módulos</h3></header>
+          <div class="pad" id="sws" style="padding-block:4px"></div>
+        </div>
+      </div>
+      <div class="box" style="margin-top:var(--gut)">
+        <header><h3 style="font-size:1rem">Escalamiento a 3D</h3></header>
+        <div class="pad g12">
+          <div class="c4"><h4>Fase 1 · actual</h4><p class="small soft" style="margin-top:8px">Profundidad con CSS 3D en perspectiva axonométrica. Cero dependencias, rotación solo cuando el usuario arrastra.</p></div>
+          <div class="c4"><h4>Fase 2</h4><p class="small soft" style="margin-top:8px">Arcada en glTF dentro del contenedor <span class="mono">data-3d-slot</span>, con los mismos estados por pieza.</p></div>
+          <div class="c4"><h4>Fase 3</h4><p class="small soft" style="margin-top:8px">Carga de escaneo intraoral en STL y comparación entre visitas.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwT">
+  <header><h3 id="dwT" style="font-size:1.25rem">Detalle</h3><button class="quiet" id="dwX" style="margin-left:auto;font-size:1.125rem" aria-label="Cerrar">✕</button></header>
+  <div class="body" id="dwB"></div>
+  <footer id="dwF"></footer>
+</aside>
+<div class="notes" id="notes" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="js/movimiento.js"></script>
+<script src="js/portada-opciones.js"></script>
+<script src="js/portada-animada.js"></script><script src="js/agente-whatsapp.js"></script></body>
+</html>
