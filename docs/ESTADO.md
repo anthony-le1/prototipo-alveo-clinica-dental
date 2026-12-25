@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S4 · Ficha y odontograma demo hechos (S0 a S3 cerradas) (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S5 · Presupuestos y abonos hechos (S0 a S4 cerradas) (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -88,6 +88,18 @@
 - Imprimir o exportar la ficha, adjuntos y fotos: no incluidos.
 - Antes de usar datos de salud reales: base legal, consentimiento expreso y revisión de abogado (`docs/CUMPLIMIENTO.md` §2).
 
+## S5 (resto) · Presupuestos y abonos ✅ (2026-12-25)
+
+- Migración `20261225010000_s5_presupuestos.sql`: `presupuestos`, `presupuesto_items` y `abonos`. El precio se copia del tarifario al crear (un cambio de tarifa no altera lo ofrecido). No llevan datos clínicos, así que recepción puede leerlos. Crea el clínico o gerencia; acepta o rechaza cualquier rol; abona recepción o gerencia, solo a presupuestos aceptados y sin pasar del total. Los abonos y los conceptos no se editan ni se borran; los abonos los leen solo recepción y gerencia.
+- Panel: `/panel/presupuestos` y `/panel/presupuestos/nuevo`.
+- Pruebas: `supabase/tests/presupuestos.sql` (precios congelados, saldo, vencimiento, permisos). Probado en el navegador: el clínico crea ($150), recepción acepta, rechaza un abono de $200 y registra uno de $100 (saldo $50).
+
+## Pendiente de S5 ⚠️
+
+- No se genera el presupuesto desde el odontograma (hoy se eligen los tratamientos a mano); vencimiento no cambia el estado, solo se muestra «vencido».
+- Sin impresión ni envío del presupuesto, ni facturación electrónica (SRI): decisión del cliente.
+- Cierre de caja, recibos y anulación de abonos con contrapartida: no incluidos.
+
 ## Siguiente ⏭️
 
-- **S5 (resto) · Presupuestos y abonos**, luego **S6 · WhatsApp y recordatorios** (requiere cuenta del proveedor y plantillas aprobadas: decisión de Anthony) y **S7 · Cierre**.
+- **S6 · Recordatorios y WhatsApp**, luego **S7 · Cierre**.

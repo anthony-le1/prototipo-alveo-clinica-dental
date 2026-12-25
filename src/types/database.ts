@@ -23,7 +23,27 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "auditoria": {
+            "abonos": {
+                  Row: {
+                    "creado_en": string,"creado_por": string,"id": string,"metodo": string,"monto": number,"negocio_id": string,"presupuesto_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"creado_por": string,"id"?: string,"metodo": string,"monto": number,"negocio_id": string,"presupuesto_id": string
+                  }
+                  Update: {
+                    "creado_en"?: string,"creado_por"?: string,"id"?: string,"metodo"?: string,"monto"?: number,"negocio_id"?: string,"presupuesto_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "abonos_presupuesto_id_negocio_id_fkey"
+      columns: ["presupuesto_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "presupuestos"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
+                },"auditoria": {
                   Row: {
                     "accion": string,"creado_en": string,"detalle": Json | null,"id": string,"negocio_id": string,"registro_id": string | null,"tabla": string,"usuario_id": string | null
                   }
@@ -373,6 +393,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"presupuesto_items": {
+                  Row: {
+                    "cantidad": number,"descripcion": string,"id": string,"negocio_id": string,"precio": number,"presupuesto_id": string,"tratamiento_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cantidad": number,"descripcion": string,"id"?: string,"negocio_id": string,"precio": number,"presupuesto_id": string,"tratamiento_id": string
+                  }
+                  Update: {
+                    "cantidad"?: number,"descripcion"?: string,"id"?: string,"negocio_id"?: string,"precio"?: number,"presupuesto_id"?: string,"tratamiento_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "presupuesto_items_presupuesto_id_negocio_id_fkey"
+      columns: ["presupuesto_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "presupuestos"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "presupuesto_items_tratamiento_id_negocio_id_fkey"
+      columns: ["tratamiento_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "tratamientos"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
+                },"presupuestos": {
+                  Row: {
+                    "abonado": number,"creado_en": string,"creado_por": string,"estado": string,"id": string,"negocio_id": string,"paciente_id": string,"total": number,"vigente_hasta": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "abonado"?: number,"creado_en"?: string,"creado_por": string,"estado"?: string,"id"?: string,"negocio_id": string,"paciente_id": string,"total": number,"vigente_hasta": string
+                  }
+                  Update: {
+                    "abonado"?: number,"creado_en"?: string,"creado_por"?: string,"estado"?: string,"id"?: string,"negocio_id"?: string,"paciente_id"?: string,"total"?: number,"vigente_hasta"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "presupuestos_paciente_id_negocio_id_fkey"
+      columns: ["paciente_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "pacientes"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 },"profesionales": {
                   Row: {
                     "activo": boolean,"creado_en": string,"especialidad": string | null,"id": string,"negocio_id": string,"nombre": string,"perfil_id": string | null,"visible_en_web": boolean
@@ -510,6 +576,9 @@ isOneToOne: false
 "crear_perfil_invitado":
 { Args: { "p_correo": string,"p_id": string,"p_nombre": string,"p_rol": string }; Returns: undefined
                            },
+"crear_presupuesto":
+{ Args: { "p_dias"?: number,"p_items": Json,"p_paciente": string }; Returns: string
+                           },
 "guardar_ficha":
 { Args: { "p_alergias": string,"p_antecedentes": string,"p_paciente": string }; Returns: undefined
                            },
@@ -547,6 +616,9 @@ isOneToOne: false
 "permitir_recuperacion":
 { Args: { "p_correo": string }; Returns: boolean
                            },
+"registrar_abono":
+{ Args: { "p_id": string,"p_metodo": string,"p_monto": number }; Returns: string
+                           },
 "registrar_auditoria":
 { Args: { "p_accion": string,"p_detalle"?: Json,"p_registro_id": string,"p_tabla": string }; Returns: undefined
                            },
@@ -555,6 +627,9 @@ isOneToOne: false
                            },
 "reservar_cita_web":
 { Args: { "p_celular": string,"p_inicio": string,"p_nombre": string,"p_slug": string,"p_tratamiento": string,"p_version_politica": string }; Returns: string
+                           },
+"responder_presupuesto":
+{ Args: { "p_acepta": boolean,"p_id": string }; Returns: undefined
                            },
 "slots_libres":
 { Args: { "p_fecha": string,"p_negocio": string,"p_tratamiento": string }; Returns: {
