@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --font-sans: var(--fuente-texto), system-ui, "Segoe UI", sans-serif;
+  --font-titulos: var(--fuente-titulos), Georgia, serif;
+  --font-mono: ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-marca-detalle: var(--marca-detalle);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+}
+
+/* Valores del prototipo (README, «Cómo pasa el diseño al sistema»). Ningún color se escribe suelto. */
+:root {
+  --background: #f6f4ef;
+  --foreground: #141a18;
+  --card: #f6f4ef;
+  --card-foreground: #141a18;
+  --popover: #f6f4ef;
+  --popover-foreground: #141a18;
+  --primary: #141a18;
+  --primary-foreground: #f6f4ef;
+  --secondary: #e7edef;
+  --secondary-foreground: #141a18;
+  --muted: #dbe4e7;
+  --muted-foreground: #4c5651;
+  --accent: #e7edef;
+  --accent-foreground: #141a18;
+  --border: #ccd7da;
+  --input: #7a8c90;
+  --ring: #1e6a74;
+  --radius: 2px;
+  --marca-detalle: #b0714a;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
