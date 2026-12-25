@@ -225,6 +225,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"ia_configuracion": {
+                  Row: {
+                    "activa": boolean,"evaluacion_aprobada": boolean,"negocio_id": string,"tope_mensual_usd": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activa"?: boolean,"evaluacion_aprobada"?: boolean,"negocio_id": string,"tope_mensual_usd"?: number
+                  }
+                  Update: {
+                    "activa"?: boolean,"evaluacion_aprobada"?: boolean,"negocio_id"?: string,"tope_mensual_usd"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ia_configuracion_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: true
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"intentos_login": {
                   Row: {
                     "actualizado_en": string,"bloqueado_hasta": string | null,"correo": string,"intentos": number
@@ -465,6 +485,32 @@ isOneToOne: false
       referencedColumns: ["id","negocio_id"]
     }
                   ]
+                },"recordatorios": {
+                  Row: {
+                    "canal": string | null,"cita_id": string,"creado_en": string,"enviado_en": string | null,"estado": string,"id": string,"intentos": number,"negocio_id": string,"tipo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "canal"?: string | null,"cita_id": string,"creado_en"?: string,"enviado_en"?: string | null,"estado"?: string,"id"?: string,"intentos"?: number,"negocio_id": string,"tipo"?: string
+                  }
+                  Update: {
+                    "canal"?: string | null,"cita_id"?: string,"creado_en"?: string,"enviado_en"?: string | null,"estado"?: string,"id"?: string,"intentos"?: number,"negocio_id"?: string,"tipo"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recordatorios_cita_id_fkey"
+      columns: ["cita_id"]
+isOneToOne: false
+      referencedRelation: "citas"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recordatorios_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"sillones": {
                   Row: {
                     "activo": boolean,"id": string,"negocio_id": string,"nombre": string
@@ -579,6 +625,9 @@ isOneToOne: false
 "crear_presupuesto":
 { Args: { "p_dias"?: number,"p_items": Json,"p_paciente": string }; Returns: string
                            },
+"generar_recordatorios":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "guardar_ficha":
 { Args: { "p_alergias": string,"p_antecedentes": string,"p_paciente": string }; Returns: undefined
                            },
@@ -601,10 +650,16 @@ isOneToOne: false
 "limpiar_intentos_login":
 { Args: { "p_correo": string }; Returns: undefined
                            },
+"limpieza_programada":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "login_bloqueado":
 { Args: { "p_correo": string }; Returns: string
                            },
 "marcar_contacto_atendido":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"marcar_recordatorio_enviado":
 { Args: { "p_id": string }; Returns: undefined
                            },
 "mi_negocio":
@@ -615,6 +670,11 @@ isOneToOne: false
                            },
 "permitir_recuperacion":
 { Args: { "p_correo": string }; Returns: boolean
+                           },
+"recordatorios_por_enviar":
+{ Args: { "p_limite"?: number }; Returns: {
+              "celular": string,"clinica": string,"id": string,"inicio": string,"intentos": number,"paciente": string
+            }[]
                            },
 "registrar_abono":
 { Args: { "p_id": string,"p_metodo": string,"p_monto": number }; Returns: string
@@ -630,6 +690,9 @@ isOneToOne: false
                            },
 "responder_presupuesto":
 { Args: { "p_acepta": boolean,"p_id": string }; Returns: undefined
+                           },
+"resultado_recordatorio":
+{ Args: { "p_id": string,"p_ok": boolean }; Returns: undefined
                            },
 "slots_libres":
 { Args: { "p_fecha": string,"p_negocio": string,"p_tratamiento": string }; Returns: {

@@ -124,7 +124,7 @@ Pasar de 3 años suma puntos de gran escala. La historia clínica tiene plazos l
 |---|---|---|---|
 | Supabase | Base de datos, sesión y archivos | Todos los del sistema | Previsto |
 | Vercel | Alojamiento web | IP y solicitudes | Previsto |
-| Meta (WhatsApp) | Mensajes | Celular y contenido del chat | Previsto |
+| Meta (WhatsApp) | Mensajes | Celular y contenido del chat. El recordatorio lleva primer nombre, clínica, fecha y hora | Previsto (código escrito, sin cuenta conectada) |
 | Resend | Correo | Correo y contenido del aviso | Previsto |
 | Cloudflare | Turnstile | IP y señales del navegador | Previsto |
 | Proveedor de IA | Respuestas del agente | Solo el texto necesario, sin identificadores | **No activo** |

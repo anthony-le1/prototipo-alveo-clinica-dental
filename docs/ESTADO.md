@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S5 · Presupuestos y abonos hechos (S0 a S4 cerradas) (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S7 · Cierre hecho en lo que no depende de terceros (S0 a S6) (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -100,6 +100,27 @@
 - Sin impresión ni envío del presupuesto, ni facturación electrónica (SRI): decisión del cliente.
 - Cierre de caja, recibos y anulación de abonos con contrapartida: no incluidos.
 
+## S6 · Recordatorios ✅ (2026-12-25)
+
+- Migración `20261225020000_s6_recordatorios.sql`: cola `recordatorios` con restricción única por cita y tipo (**sin duplicados**), generación de las citas confirmadas de las próximas 24 h con consentimiento vigente, reintentos (3) y `ia_configuracion` (IA **apagada**; la base no deja activarla sin evaluación aprobada y tope de gasto).
+- `POST /api/recordatorios` (secreto `CRON_SECRET`): genera y, si hay proveedor, envía. Panel `/panel/recordatorios`: sin proveedor, recepción abre el mensaje en WhatsApp con el texto ya escrito y lo marca como enviado.
+- Pruebas: `supabase/tests/recordatorios.sql`. Probado: el endpoint rechaza sin secreto, genera 1 y la segunda llamada no duplica; recepción lo envía a mano.
+
+## S7 · Cierre (parcial) ✅ (2026-12-25)
+
+- Migración `20261225030000_s7_limpieza.sql` + `POST /api/limpieza`: contadores de acceso (7 días), ventanas de límite (2 días), contactos (12 meses) y pacientes inactivos 24 meses sin citas futuras (se anonimizan). Prueba: `supabase/tests/limpieza.sql`.
+- `npm run test:respaldo`: respaldo y restauración en una base temporal (datos, RLS y auditoría intocable intactos).
+- `docs/MANUAL.md`: manual de uso y operación.
+
+## Pendiente (no se puede hacer sin terceros o sin decisión) ⚠️
+
+- **WhatsApp automático:** el envío por API de Meta está escrito pero **sin probar con una cuenta real** (requiere cuenta, número y plantilla aprobada). El agente conversacional con menú no está hecho; la IA sigue apagada (docs/IA.md).
+- **Programar las tareas** `/api/recordatorios` y `/api/limpieza` en el alojamiento (Vercel Cron o similar).
+- **OWASP ZAP, auditoría de accesibilidad (WCAG) con herramienta y prueba de carga:** no ejecutadas. Se cuidaron etiquetas, foco y no depender del color, pero sin verificación automatizada.
+- **Turnstile** en el formulario de reserva (D-17), **revisión legal**, **licencia de fotos**, y probar el respaldo contra el proyecto real de Supabase (en la nube, con TOTP disponible en el plan elegido).
+- Despliegue a producción: sin hacer.
+- Texto de las evoluciones clínicas no borrable al anonimizar (queda ligado a un paciente anonimizado).
+
 ## Siguiente ⏭️
 
-- **S6 · Recordatorios y WhatsApp**, luego **S7 · Cierre**.
+- Con el primer cliente: responder `docs/DECISIONES.md` (preguntas), conectar WhatsApp, desplegar y pasar las pruebas de seguridad y accesibilidad.

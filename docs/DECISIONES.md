@@ -25,6 +25,7 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-19 | El sitio y el panel son dos «layouts raíz» separados (`src/app/(sitio)` y `src/app/panel`); el CSS del prototipo vive solo en el sitio y Tailwind/shadcn solo en el panel | El CSS del prototipo tiene reglas globales (`h1`, `body`, `.card`…) que pisarían a Tailwind. Así el sitio conserva el diseño tal cual y el panel no se contamina | Aprobada 2026-12-24 (Claude, por defecto) |
 | D-20 | La reserva del sitio en S2 es una **solicitud de cita** (tratamiento, franja y datos) que la clínica confirma por WhatsApp; la reserva con horarios reales llega con la agenda (S3) | Evita prometer «cero dobles reservas» antes de tener la regla en la base | Aprobada 2026-12-24 (Claude, por defecto) |
 | D-21 | La agenda asume 3 sillones, 2 profesionales y bloques de 30 min mientras no haya cliente; la reserva web queda «pendiente» hasta que la clínica la confirma | Pedido de Anthony: general y basado en el prototipo. Todo se cambia con datos, no con código | Aprobada 2026-12-25 (Anthony, supuesto) |
+| D-22 | Los recordatorios se pueden enviar a mano desde el panel (enlace de WhatsApp) mientras no haya proveedor; el envío por API queda desactivado sin variables de entorno | Permite demostrar y operar sin cuenta de Meta, y no obliga a elegir proveedor antes de tiempo | Aprobada 2026-12-25 (Claude, por defecto) |
 
 ## Preguntas para el primer cliente
 

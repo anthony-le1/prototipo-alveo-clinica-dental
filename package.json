@@ -10,6 +10,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:bd": "bash scripts/probar-bd.sh",
+    "test:respaldo": "bash scripts/probar-respaldo.sh",
     "tipos:bd": "supabase gen types typescript --local > src/types/database.ts"
   },
   "dependencies": {

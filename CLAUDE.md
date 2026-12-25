@@ -4,7 +4,7 @@ Instrucciones para cualquier IA o persona que trabaje en este repositorio. Léel
 
 ## Estado
 
-**S0 · Cimientos, S1 · Acceso, S2 · Sitio y tarifario y S3 · Agenda y S4 · Ficha y odontograma demo y S5 · Presupuestos hechas** (2026-12-24), por pedido de Anthony. Lee primero `docs/ESTADO.md`: dice qué existe y qué sigue. Las fases S6 en adelante no empiezan hasta que Anthony lo pida. El alcance comercial tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño.
+**S0 · Cimientos, S1 · Acceso, S2 · Sitio y tarifario y S3 · Agenda, S4 · Ficha y odontograma demo, S5 · Presupuestos, S6 · Recordatorios y S7 · Cierre (parcial) hechas** (2026-12-24 y 2026-12-25), por pedido de Anthony. Lee primero `docs/ESTADO.md`: dice qué existe y qué sigue. Lo que falta de S6 y S7 (WhatsApp con cuenta real, seguridad y accesibilidad externas) no empieza hasta que Anthony lo pida. El alcance comercial tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño.
 
 ## Qué leer
 
