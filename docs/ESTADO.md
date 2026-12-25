@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S3 · Agenda hecha (S0, S1 y S2 cerradas) (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S4 · Ficha y odontograma demo hechos (S0 a S3 cerradas) (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -74,6 +74,20 @@
 - Elegir profesional o sillón en la reserva web (el sistema asigna). Anonimización de pacientes inactivos (plazo en CUMPLIMIENTO.md, tarea programada pendiente).
 - Las solicitudes de contacto de S2 siguen en `/panel/solicitudes` pero el sitio ya no las genera.
 
+## S4 y S5 (parcial) · Ficha y odontograma demo ✅ (2026-12-25)
+
+- Migración `20261225000000_s4_ficha_odontograma.sql`: `fichas` (alergias, antecedentes), `evoluciones`, `odontogramas` y `odontograma_piezas` (notación FDI). **Datos de salud, solo ficticios (D-15).** Las tablas no tienen política de lectura: se accede solo por funciones (`ver_ficha`, `guardar_ficha`, `agregar_evolucion`, `guardar_odontograma`, `ver_odontograma`), que exigen rol clínico con 2FA y **registran en la auditoría cada lectura**. Recepción y gerencia no la abren ni por la API.
+- Cada guardado del odontograma crea una **versión nueva**; las versiones y las evoluciones no se editan ni se borran (disparador `historia_intocable`).
+- Panel: `/panel/pacientes/[id]` (solo clínico): odontograma de 32 piezas, ficha y evoluciones. Cada estado se distingue por una sigla, no solo por color. El clínico también ve la lista de pacientes.
+- Pruebas: `supabase/tests/ficha.sql` (roles, 2FA, auditoría de lectura, versiones intocables, pieza FDI inválida). Probado en el navegador como clínico con TOTP.
+
+## Pendiente de S4 y S5 ⚠️
+
+- **Presupuestos y abonos** (resto de S5): no están hechos.
+- El clínico hoy abre a cualquier paciente del negocio, no solo a los de su agenda. Antes de datos reales, restringirlo (o registrar el motivo de acceso).
+- Imprimir o exportar la ficha, adjuntos y fotos: no incluidos.
+- Antes de usar datos de salud reales: base legal, consentimiento expreso y revisión de abogado (`docs/CUMPLIMIENTO.md` §2).
+
 ## Siguiente ⏭️
 
-- **S4 · Pacientes y odontograma demo** (D-15: solo demostración, sin ficha clínica real).
+- **S5 (resto) · Presupuestos y abonos**, luego **S6 · WhatsApp y recordatorios** (requiere cuenta del proveedor y plantillas aprobadas: decisión de Anthony) y **S7 · Cierre**.

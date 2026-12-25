@@ -2,7 +2,7 @@
 
 Sistema web para clínicas dentales: **sitio público con agenda en línea**, **panel clínico** (agenda, pacientes, odontograma, presupuestos e insumos) y **agente de WhatsApp**.
 
-**Estado:** S3 · Agenda hecha (reserva real sin cruces), sobre S2 (sitio con precios editables) y S1 (acceso); prototipo visual en `docs/prototipo/` · **Actualizado:** 2026-12-25
+**Estado:** S4 · ficha y odontograma demo hechos, sobre S3 (agenda sin cruces), S2 (sitio con precios editables) y S1 (acceso); prototipo visual en `docs/prototipo/` · **Actualizado:** 2026-12-25
 
 ![Portada de Alveo](docs/portada.jpg)
 
@@ -468,7 +468,7 @@ Hoy la raíz contiene el prototipo. En la S0 se mueve a `docs/prototipo/` y qued
 | S6 · WhatsApp y recordatorios | Agente y aviso 24 h antes | Sin recordatorios duplicados |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
 
-**S0, S1, S2 y S3 se hicieron entre el 2026-12-24 y el 2026-12-25** por pedido de Anthony; el avance está en [Estado](docs/ESTADO.md). Las fases S4 en adelante esperan a que Anthony lo decida o un cliente confirme, y antes se revisan las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
+**S0 a S4 se hicieron entre el 2026-12-24 y el 2026-12-25** por pedido de Anthony; el avance está en [Estado](docs/ESTADO.md). Las fases S4 en adelante esperan a que Anthony lo decida o un cliente confirme, y antes se revisan las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
 
 **Fuera de la versión 1:** facturación electrónica, pagos en línea y aplicación móvil nativa.
 

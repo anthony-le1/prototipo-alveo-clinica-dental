@@ -20,14 +20,12 @@ export default async function PanelPrivadoLayout({ children }: { children: React
             <Link href="/panel/agenda" className="py-1 text-sm underline-offset-4 hover:underline">
               Agenda
             </Link>
-            {perfil.rol !== "clinico" && (
-              <Link
-                href="/panel/pacientes"
-                className="py-1 text-sm underline-offset-4 hover:underline"
-              >
-                Pacientes
-              </Link>
-            )}
+            <Link
+              href="/panel/pacientes"
+              className="py-1 text-sm underline-offset-4 hover:underline"
+            >
+              Pacientes
+            </Link>
             {perfil.rol !== "clinico" && (
               <Link
                 href="/panel/solicitudes"

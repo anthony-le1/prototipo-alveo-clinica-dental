@@ -108,6 +108,7 @@ Pueden pedir acceso, corrección, eliminación, oposición y una copia de sus da
 | Dato | Plazo propuesto |
 |---|---|
 | Contactos que no compraron | 12 meses |
+| Ficha clínica demo (alergias, antecedentes, evoluciones, odontograma) | Solo datos ficticios hasta tener base legal y revisión de abogado; lectura auditada |
 | Pacientes (nombre, celular, correo, cédula, nacimiento, representante) y citas | Mientras sean pacientes; 24 meses sin actividad y luego se anonimizan. Datos añadidos en S3 con la finalidad «agendar y avisar sobre la cita» y su consentimiento versionado |
 | Clientes sin actividad | 24 meses; luego se anonimizan |
 | Conversaciones de WhatsApp | 12 meses |

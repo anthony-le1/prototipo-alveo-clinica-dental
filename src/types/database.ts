@@ -145,6 +145,46 @@ isOneToOne: false
       referencedColumns: ["id","negocio_id"]
     }
                   ]
+                },"evoluciones": {
+                  Row: {
+                    "creado_en": string,"creado_por": string,"id": string,"negocio_id": string,"nota": string,"paciente_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"creado_por": string,"id"?: string,"negocio_id": string,"nota": string,"paciente_id": string
+                  }
+                  Update: {
+                    "creado_en"?: string,"creado_por"?: string,"id"?: string,"negocio_id"?: string,"nota"?: string,"paciente_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "evoluciones_paciente_id_negocio_id_fkey"
+      columns: ["paciente_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "pacientes"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
+                },"fichas": {
+                  Row: {
+                    "actualizado_en": string,"actualizado_por": string | null,"alergias": string | null,"antecedentes": string | null,"negocio_id": string,"paciente_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"actualizado_por"?: string | null,"alergias"?: string | null,"antecedentes"?: string | null,"negocio_id": string,"paciente_id": string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"actualizado_por"?: string | null,"alergias"?: string | null,"antecedentes"?: string | null,"negocio_id"?: string,"paciente_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fichas_paciente_id_negocio_id_fkey"
+      columns: ["paciente_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "pacientes"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 },"horario_atencion": {
                   Row: {
                     "abre": string,"cierra": string,"dia_semana": number,"negocio_id": string
@@ -246,6 +286,46 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"odontograma_piezas": {
+                  Row: {
+                    "estado": string,"odontograma_id": string,"pieza": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "estado": string,"odontograma_id": string,"pieza": number
+                  }
+                  Update: {
+                    "estado"?: string,"odontograma_id"?: string,"pieza"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "odontograma_piezas_odontograma_id_fkey"
+      columns: ["odontograma_id"]
+isOneToOne: false
+      referencedRelation: "odontogramas"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"odontogramas": {
+                  Row: {
+                    "creado_en": string,"creado_por": string,"id": string,"negocio_id": string,"paciente_id": string,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"creado_por": string,"id"?: string,"negocio_id": string,"paciente_id": string,"version": number
+                  }
+                  Update: {
+                    "creado_en"?: string,"creado_por"?: string,"id"?: string,"negocio_id"?: string,"paciente_id"?: string,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "odontogramas_paciente_id_negocio_id_fkey"
+      columns: ["paciente_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "pacientes"
+      referencedColumns: ["id","negocio_id"]
+    }
                   ]
                 },"pacientes": {
                   Row: {
@@ -403,7 +483,10 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "cambiar_estado_cita":
+            "agregar_evolucion":
+{ Args: { "p_nota": string,"p_paciente": string }; Returns: string
+                           },
+"cambiar_estado_cita":
 { Args: { "p_estado": string,"p_id": string,"p_motivo"?: string }; Returns: undefined
                            },
 "cambiar_estado_perfil":
@@ -411,6 +494,9 @@ isOneToOne: false
                            },
 "cambiar_rol_perfil":
 { Args: { "p_id": string,"p_rol": string }; Returns: undefined
+                           },
+"clinico_de_paciente":
+{ Args: { "p_paciente": string }; Returns: string
                            },
 "consumir_cuota":
 { Args: { "p_clave": string,"p_limite": number,"p_ventana_segundos": number }; Returns: boolean
@@ -423,6 +509,12 @@ isOneToOne: false
                            },
 "crear_perfil_invitado":
 { Args: { "p_correo": string,"p_id": string,"p_nombre": string,"p_rol": string }; Returns: undefined
+                           },
+"guardar_ficha":
+{ Args: { "p_alergias": string,"p_antecedentes": string,"p_paciente": string }; Returns: undefined
+                           },
+"guardar_odontograma":
+{ Args: { "p_paciente": string,"p_piezas": Json }; Returns: number
                            },
 "guardar_tratamiento":
 { Args: { "p_activo": boolean,"p_descripcion": string,"p_duracion_min": number,"p_id": string,"p_nombre": string,"p_precio": number,"p_visible": boolean }; Returns: string
@@ -471,6 +563,12 @@ isOneToOne: false
                            },
 "solicitar_contacto":
 { Args: { "p_celular": string,"p_mensaje": string,"p_nombre": string,"p_preferencia": string,"p_slug": string,"p_tratamiento_id": string,"p_version_politica": string }; Returns: boolean
+                           },
+"ver_ficha":
+{ Args: { "p_paciente": string }; Returns: Json
+                           },
+"ver_odontograma":
+{ Args: { "p_paciente": string }; Returns: Json
                            }
           }
           Enums: {
