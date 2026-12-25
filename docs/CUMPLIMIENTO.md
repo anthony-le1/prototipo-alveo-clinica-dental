@@ -48,6 +48,8 @@ Base: artículos 34 y 47 de la [LOPDP](https://procuraduria.utpl.edu.ec/sitios/d
 |---|---|---|
 | Nombre, celular, correo opcional | Sí | Agendar y avisar |
 | Documento | Opcional | Solo si la clínica lo necesita para su registro |
+| Nombre y correo del personal (`perfiles`) | Sí | Dar acceso al panel y mostrar quién hizo cada cosa. Mientras la cuenta esté activa; al salir la persona se desactiva y a los 24 meses se anonimiza |
+| Correo en `intentos_login` y en `limites_peticiones` (clave `recuperar:correo`) | Sí, temporal | Bloquear intentos y limitar enlaces de recuperación. Plazo propuesto: 24 horas. **Pendiente:** la limpieza programada (pg_cron) aún no existe; se hace en S7 a más tardar |
 | Fecha de nacimiento y representante | Sí | Saber si es menor y quién consiente |
 | Ficha, alergias, odontograma | **Por decidir**, ver abajo | Atención clínica |
 | Radiografías y fotos clínicas | No en la versión 1 | Más riesgo y más almacenamiento |

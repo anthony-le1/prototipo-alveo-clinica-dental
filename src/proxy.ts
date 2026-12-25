@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { COOKIE_ACTIVIDAD, INACTIVIDAD_MS, opcionesCookieActividad } from "@/lib/auth/inactividad";
 import { opcionesCookieSesion } from "@/lib/supabase/cookies";
 import type { Database } from "@/types/database";
 
@@ -77,6 +78,22 @@ export async function proxy(request: NextRequest) {
     response.cookies.getAll().forEach((c) => redireccion.cookies.set(c));
     redireccion.headers.set("Content-Security-Policy", csp);
     return redireccion;
+  }
+
+  // Cierre por inactividad: si la última actividad fue hace más de 30 min, se cierra la sesión
+  if (haySesion && !esPublica) {
+    const ultima = Number(request.cookies.get(COOKIE_ACTIVIDAD)?.value);
+    if (ultima && Date.now() - ultima > INACTIVIDAD_MS) {
+      await supabase.auth.signOut();
+      const redireccion = NextResponse.redirect(
+        new URL("/panel/acceso?motivo=inactividad", request.url),
+      );
+      response.cookies.getAll().forEach((c) => redireccion.cookies.set(c));
+      redireccion.cookies.delete({ name: COOKIE_ACTIVIDAD, path: "/panel" });
+      redireccion.headers.set("Content-Security-Policy", csp);
+      return redireccion;
+    }
+    response.cookies.set(COOKIE_ACTIVIDAD, String(Date.now()), opcionesCookieActividad);
   }
 
   return response;

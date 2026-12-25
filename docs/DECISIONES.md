@@ -19,6 +19,9 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-13 | Si hay panel, el negocio es responsable y la empresa de Anthony, encargada | Cada parte sabe qué debe cumplir | Aprobada 2026-12-24 |
 | D-14 | Vender por niveles: web, web con agente o sistema con panel | No todos los clientes necesitan el panel; el contrato y las obligaciones cambian con cada nivel | Aprobada 2026-12-24 |
 | D-15 | Empezar sin ficha clínica | Los datos de salud activan más obligaciones; ver Cumplimiento §2 | Aprobada 2026-12-24 |
+| D-16 | Los contadores de acceso y la creación de cuentas usan `service_role` solo en el servidor de Next.js (`src/lib/supabase/admin.ts`, con `server-only`), sin Edge Function ni secreto en Vault | Menos piezas que GymOS y las funciones quedan cerradas a `anon` y `authenticated`. Si luego se quiere aislar `service_role` más, se pasa a una Edge Function | Aprobada 2026-12-24 (Claude, por defecto; Anthony puede revertirla) |
+| D-17 | S1 no lleva Turnstile ni límite por IP en el acceso; se agregan con el formulario de contacto de S2 | La IP es dato personal (plazo de 7 días) y Turnstile exige claves de Cloudflare. Mientras tanto limitan el bloqueo por correo, la cuota de recuperación y los límites propios de Supabase Auth | Propuesta: confirmar |
+| D-18 | Dos pasos (TOTP) obligatorio para gerencia **y clínico**; recepción no | README, sección Seguridad. Se exige en `mi_negocio()`/`mi_rol()` (aal2), no solo en pantalla | Aprobada 2026-12-24 (ya estaba en el README) |
 
 ## Preguntas para el primer cliente
 

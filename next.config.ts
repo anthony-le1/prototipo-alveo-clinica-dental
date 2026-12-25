@@ -8,6 +8,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Solo desarrollo: permite abrir el sitio desde un navegador dentro de Docker (pruebas)
+  allowedDevOrigins: ["host.docker.internal"],
   poweredByHeader: false,
   turbopack: {
     rules: {

@@ -2,7 +2,7 @@
 
 Sistema web para clínicas dentales: **sitio público con agenda en línea**, **panel clínico** (agenda, pacientes, odontograma, presupuestos e insumos) y **agente de WhatsApp**.
 
-**Estado:** S0 · Cimientos en curso: Next.js y Supabase local listos, prototipo visual en `docs/prototipo/` · **Actualizado:** 2026-12-24
+**Estado:** S1 · Acceso hecha: login, dos pasos, roles, invitaciones y auditoría; prototipo visual en `docs/prototipo/` · **Actualizado:** 2026-12-24
 
 ![Portada de Alveo](docs/portada.jpg)
 
@@ -467,7 +467,7 @@ Hoy la raíz contiene el prototipo. En la S0 se mueve a `docs/prototipo/` y qued
 | S6 · WhatsApp y recordatorios | Agente y aviso 24 h antes | Sin recordatorios duplicados |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
 
-**S0 empezó el 2026-12-24** por pedido de Anthony; el avance está en [Estado](docs/ESTADO.md). Las fases S1 en adelante esperan a que Anthony lo decida o un cliente confirme, y antes se revisan las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
+**S0 y S1 se hicieron el 2026-12-24** por pedido de Anthony; el avance está en [Estado](docs/ESTADO.md). Las fases S2 en adelante esperan a que Anthony lo decida o un cliente confirme, y antes se revisan las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
 
 **Fuera de la versión 1:** facturación electrónica, pagos en línea y aplicación móvil nativa.
 
