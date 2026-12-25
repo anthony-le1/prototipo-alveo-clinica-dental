@@ -17,8 +17,22 @@ export default async function PanelPrivadoLayout({ children }: { children: React
             <Link href="/panel" className="font-titulos text-xl">
               Alveo
             </Link>
+            {perfil.rol !== "clinico" && (
+              <Link
+                href="/panel/solicitudes"
+                className="py-1 text-sm underline-offset-4 hover:underline"
+              >
+                Solicitudes
+              </Link>
+            )}
             {esGerencia && (
               <>
+                <Link
+                  href="/panel/tarifario"
+                  className="py-1 text-sm underline-offset-4 hover:underline"
+                >
+                  Tarifario
+                </Link>
                 <Link
                   href="/panel/usuarios"
                   className="py-1 text-sm underline-offset-4 hover:underline"

@@ -69,6 +69,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"contactos": {
+                  Row: {
+                    "celular": string,"consentimiento_id": string,"creado_en": string,"estado": string,"id": string,"mensaje": string | null,"negocio_id": string,"nombre": string,"preferencia": string | null,"tratamiento_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "celular": string,"consentimiento_id": string,"creado_en"?: string,"estado"?: string,"id"?: string,"mensaje"?: string | null,"negocio_id": string,"nombre": string,"preferencia"?: string | null,"tratamiento_id"?: string | null
+                  }
+                  Update: {
+                    "celular"?: string,"consentimiento_id"?: string,"creado_en"?: string,"estado"?: string,"id"?: string,"mensaje"?: string | null,"negocio_id"?: string,"nombre"?: string,"preferencia"?: string | null,"tratamiento_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "contactos_consentimiento_id_fkey"
+      columns: ["consentimiento_id"]
+isOneToOne: false
+      referencedRelation: "consentimientos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "contactos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "contactos_tratamiento_id_negocio_id_fkey"
+      columns: ["tratamiento_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "tratamientos"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
+                },"horario_atencion": {
+                  Row: {
+                    "abre": string,"cierra": string,"dia_semana": number,"negocio_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "abre": string,"cierra": string,"dia_semana": number,"negocio_id": string
+                  }
+                  Update: {
+                    "abre"?: string,"cierra"?: string,"dia_semana"?: number,"negocio_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "horario_atencion_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"intentos_login": {
                   Row: {
                     "actualizado_en": string,"bloqueado_hasta": string | null,"correo": string,"intentos": number
@@ -171,10 +223,94 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"profesionales": {
+                  Row: {
+                    "activo": boolean,"creado_en": string,"especialidad": string | null,"id": string,"negocio_id": string,"nombre": string,"perfil_id": string | null,"visible_en_web": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"creado_en"?: string,"especialidad"?: string | null,"id"?: string,"negocio_id": string,"nombre": string,"perfil_id"?: string | null,"visible_en_web"?: boolean
+                  }
+                  Update: {
+                    "activo"?: boolean,"creado_en"?: string,"especialidad"?: string | null,"id"?: string,"negocio_id"?: string,"nombre"?: string,"perfil_id"?: string | null,"visible_en_web"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "profesionales_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "profesionales_perfil_id_negocio_id_fkey"
+      columns: ["perfil_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
+                },"tratamientos": {
+                  Row: {
+                    "activo": boolean,"creado_en": string,"descripcion": string | null,"duracion_min": number,"id": string,"negocio_id": string,"nombre": string,"orden": number,"precio": number,"visible_en_web": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"creado_en"?: string,"descripcion"?: string | null,"duracion_min": number,"id"?: string,"negocio_id": string,"nombre": string,"orden"?: number,"precio": number,"visible_en_web"?: boolean
+                  }
+                  Update: {
+                    "activo"?: boolean,"creado_en"?: string,"descripcion"?: string | null,"duracion_min"?: number,"id"?: string,"negocio_id"?: string,"nombre"?: string,"orden"?: number,"precio"?: number,"visible_en_web"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "tratamientos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
-            [_ in never]: never
+            "web_horario": {
+                  Row: {
+                    "abre": string,"cierra": string,"dia_semana": number,"negocio_slug": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"web_negocio": {
+                  Row: {
+                    "correo": string | null,"direccion": string | null,"nombre": string,"slug": string,"whatsapp": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "correo"?: string | null,"direccion"?: string | null,"nombre"?: string | null,"slug"?: string | null,"whatsapp"?: string | null
+                         }
+                        Update: {
+                           "correo"?: string | null,"direccion"?: string | null,"nombre"?: string | null,"slug"?: string | null,"whatsapp"?: string | null
+                         }
+                        Relationships: [
+                    
+                  ]
+                },"web_profesionales": {
+                  Row: {
+                    "especialidad": string | null,"id": string,"negocio_slug": string,"nombre": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"web_tratamientos": {
+                  Row: {
+                    "descripcion": string | null,"duracion_min": number,"id": string,"negocio_slug": string,"nombre": string,"orden": number,"precio": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
             "cambiar_estado_perfil":
@@ -189,11 +325,17 @@ isOneToOne: false
 "crear_perfil_invitado":
 { Args: { "p_correo": string,"p_id": string,"p_nombre": string,"p_rol": string }; Returns: undefined
                            },
+"guardar_tratamiento":
+{ Args: { "p_activo": boolean,"p_descripcion": string,"p_duracion_min": number,"p_id": string,"p_nombre": string,"p_precio": number,"p_visible": boolean }; Returns: string
+                           },
 "limpiar_intentos_login":
 { Args: { "p_correo": string }; Returns: undefined
                            },
 "login_bloqueado":
 { Args: { "p_correo": string }; Returns: string
+                           },
+"marcar_contacto_atendido":
+{ Args: { "p_id": string }; Returns: undefined
                            },
 "mi_negocio":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -209,6 +351,9 @@ isOneToOne: false
                            },
 "registrar_intento_login_fallido":
 { Args: { "p_correo": string }; Returns: string
+                           },
+"solicitar_contacto":
+{ Args: { "p_celular": string,"p_mensaje": string,"p_nombre": string,"p_preferencia": string,"p_slug": string,"p_tratamiento_id": string,"p_version_politica": string }; Returns: boolean
                            }
           }
           Enums: {

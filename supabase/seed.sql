@@ -45,3 +45,19 @@ begin
   end loop;
 end;
 $$;
+
+-- Tarifario, profesionales y horario ficticios (los precios salen del prototipo)
+insert into tratamientos (negocio_id, nombre, descripcion, precio, duracion_min, orden) values
+  ('11111111-1111-1111-1111-111111111111', 'Valoración', 'Revisión completa, odontograma inicial y plan de tratamiento.', 35, 30, 0),
+  ('11111111-1111-1111-1111-111111111111', 'Limpieza', 'Profilaxis y remoción de sarro con control de placa.', 45, 45, 1),
+  ('11111111-1111-1111-1111-111111111111', 'Blanqueamiento', 'Aclaramiento dental en consultorio, en una sesión.', 120, 60, 2),
+  ('11111111-1111-1111-1111-111111111111', 'Resina', 'Restauración estética de una pieza con resina compuesta.', 60, 45, 3),
+  ('11111111-1111-1111-1111-111111111111', 'Control de ortodoncia', 'Ajuste de arcos y revisión del avance del plan.', 50, 30, 4);
+
+insert into profesionales (negocio_id, nombre, especialidad) values
+  ('11111111-1111-1111-1111-111111111111', 'Dra. Vega', 'Odontología general'),
+  ('11111111-1111-1111-1111-111111111111', 'Dr. Salazar', 'Ortodoncia');
+
+insert into horario_atencion (negocio_id, dia_semana, abre, cierra)
+select '11111111-1111-1111-1111-111111111111', d, '09:00', case when d = 6 then '13:00'::time else '18:00'::time end
+from generate_series(1, 6) as d;

@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S1 · Acceso (S0 cerrada: CI en verde en GitHub) (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S2 · Sitio y tarifario hecha (S0 y S1 cerradas) (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -41,7 +41,24 @@
 - En `npm run dev`, Next imprime en la consola los argumentos de las Server Actions (incluida la contraseña tecleada). Solo ocurre en desarrollo; no usar datos reales ahí.
 - Para reiniciar Supabase tras cambiar `config.jsonc`: `npx supabase stop && npx supabase start`.
 
+## S2 · Sitio y tarifario ✅ (2026-12-24)
+
+- Migración `20261224020000_s2_sitio_tarifario.sql`: `tratamientos`, `profesionales`, `horario_atencion` y `contactos` con RLS (lectura por negocio; escritura solo por funciones); `guardar_tratamiento` (solo gerencia con 2FA, audita cada cambio de precio), `marcar_contacto_atendido` y `solicitar_contacto` (solo `service_role`; guarda el consentimiento y limita 3 solicitudes por celular y hora, sin guardar la IP). Vistas públicas `web_negocio`, `web_tratamientos`, `web_profesionales` y `web_horario`: lo único que lee `anon`.
+- Sitio público en `src/app/(sitio)/`, portado del prototipo con su CSS: portada con tarjeta «Agenda en línea» (tratamiento, duración, profesional y precio salen de la base), especialidades, **tarifario**, solicitud de cita en 3 pasos con consentimiento sin marcar, pie con horario y contacto, botón de WhatsApp y enlace al panel. El negocio que se muestra lo fija `NEGOCIO_SLUG`.
+- Panel: `/panel/tarifario` (gerencia crea y edita tratamientos; se ve en el sitio al guardar) y `/panel/solicitudes` (recepción y gerencia ven las solicitudes y las marcan atendidas).
+- Pruebas: `supabase/tests/sitio.sql` (anon solo ve vistas, oculto no aparece, solo gerencia con 2FA cambia precios, aislamiento entre negocios, consentimiento, límite por celular y quién lee las solicitudes). Probado a mano: solicitud desde el sitio → aparece en el panel; precio $35 → $40 en el panel → se ve en la web y queda en la auditoría.
+- D-19 y D-20 en `docs/DECISIONES.md`.
+
+## Pendiente de S2 ⚠️
+
+- No se portó la sección animada «El recorrido» ni el agente de WhatsApp del prototipo (hoy hay un botón que abre WhatsApp). Siguen en `docs/prototipo/`.
+- Turnstile en el formulario (D-17): hoy limitan la cuota por celular y por negocio, pero no hay captcha.
+- Fotos del prototipo sin licencia confirmada (`docs/DECISIONES.md`, pendientes generales).
+- El aviso de privacidad es un borrador (`v0.1-borrador`); lo aprueba un abogado antes de usar datos reales.
+- Limpieza programada de `contactos` a los 12 meses (junto con la de S1).
+- Las páginas inexistentes usan el 404 por defecto de Next (con dos layouts raíz hace falta `global-not-found` para personalizarlo).
+
 ## Siguiente ⏭️
 
-- **S2 · Sitio y tarifario** (cuando Anthony lo pida): portar `docs/prototipo/` a Next.js y vistas `web_*`. Aquí entran Turnstile y el aviso de privacidad.
-- Antes de S2: responder las preguntas para el primer cliente de `docs/DECISIONES.md`.
+- **S3 · Agenda** (cuando Anthony lo pida): sillones, disponibilidad y reserva con la regla «dos reservas del mismo espacio: solo entra una» en la base. Aquí se reemplaza la solicitud por la reserva real.
+- Antes de S3: responder las preguntas para el primer cliente de `docs/DECISIONES.md` (sillones y profesionales).

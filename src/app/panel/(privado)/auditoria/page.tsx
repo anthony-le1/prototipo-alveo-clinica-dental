@@ -9,6 +9,9 @@ const ETIQUETA_ACCION: Record<string, string> = {
   cambiar_rol: "Cambió el rol de un usuario",
   activar_usuario: "Activó a un usuario",
   desactivar_usuario: "Desactivó a un usuario",
+  cambiar_precio: "Cambió un precio",
+  editar_tratamiento: "Editó un tratamiento",
+  crear_tratamiento: "Creó un tratamiento",
 };
 
 // Solo lectura: la auditoría no se edita ni se borra (regla 4). Guarda identificadores,

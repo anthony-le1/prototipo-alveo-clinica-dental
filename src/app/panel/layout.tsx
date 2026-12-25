@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { connection } from "next/server";
-import "./globals.css";
+import "../globals.css";
 
 // Tipografías del prototipo, alojadas con el sitio (sin pedirlas a Google desde el navegador)
 const texto = Inter({
@@ -15,12 +15,13 @@ const titulos = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Alveo",
+  title: { default: "Alveo · Panel", template: "%s · Alveo" },
+  robots: { index: false, follow: false },
   description:
     "Sistema web para clínicas dentales: sitio público con agenda en línea, panel clínico (agenda, pacientes, odontograma, presupuestos e insumos) y agente de WhatsApp.",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // La CSP con nonce exige renderizado dinámico (ver src/proxy.ts)
   await connection();
 
