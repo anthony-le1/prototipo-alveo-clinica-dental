@@ -23,6 +23,8 @@ Sistema web para clínicas dentales: **sitio público con agenda en línea**, **
 - [CLAUDE.md](CLAUDE.md): reglas para trabajar en este repositorio
 - [Prototipo](docs/PROTOTIPO.md): cómo abrirlo, manual de uso y créditos
 
+**Alcance sin definir.** Puede venderse como página web, como web con agente de WhatsApp o como sistema con panel. Este README describe el alcance completo; los [niveles](docs/CUMPLIMIENTO.md) indican qué cambia.
+
 ## Qué resuelve
 
 Hoy la agenda se lleva en cuaderno o por WhatsApp: hay dobles reservas, pacientes que no llegan y presupuestos que nadie sigue.
