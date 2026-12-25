@@ -106,7 +106,7 @@ export default async function Inicio() {
         <div className="wrap g12">
           <div className="c5 stack-l">
             <p className="eyebrow">Reserva en línea</p>
-            <h2>Tres pasos y la clínica te confirma</h2>
+            <h2>Elige tu hora y la clínica te confirma</h2>
             <p className="lead">
               Elige el tratamiento y tu horario preferido. Te escribimos por WhatsApp para confirmar
               la cita.

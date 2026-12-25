@@ -49,6 +49,50 @@ isOneToOne: false
       referencedColumns: ["id","negocio_id"]
     }
                   ]
+                },"citas": {
+                  Row: {
+                    "creado_en": string,"creado_por": string | null,"estado": string,"id": string,"motivo_cancelacion": string | null,"negocio_id": string,"origen": string,"paciente_id": string,"periodo": unknown,"precio": number,"profesional_id": string,"sillon_id": string,"tratamiento_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"creado_por"?: string | null,"estado"?: string,"id"?: string,"motivo_cancelacion"?: string | null,"negocio_id": string,"origen": string,"paciente_id": string,"periodo": unknown,"precio": number,"profesional_id": string,"sillon_id": string,"tratamiento_id": string
+                  }
+                  Update: {
+                    "creado_en"?: string,"creado_por"?: string | null,"estado"?: string,"id"?: string,"motivo_cancelacion"?: string | null,"negocio_id"?: string,"origen"?: string,"paciente_id"?: string,"periodo"?: unknown,"precio"?: number,"profesional_id"?: string,"sillon_id"?: string,"tratamiento_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "citas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "citas_paciente_id_negocio_id_fkey"
+      columns: ["paciente_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "pacientes"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "citas_profesional_id_negocio_id_fkey"
+      columns: ["profesional_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "profesionales"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "citas_sillon_id_negocio_id_fkey"
+      columns: ["sillon_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "sillones"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "citas_tratamiento_id_negocio_id_fkey"
+      columns: ["tratamiento_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "tratamientos"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 },"consentimientos": {
                   Row: {
                     "aceptado_en": string,"canal": string,"finalidad": string,"id": string,"negocio_id": string,"retirado_en": string | null,"titular_id": string,"titular_tipo": string,"version_politica": string
@@ -203,6 +247,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"pacientes": {
+                  Row: {
+                    "anonimizado": boolean,"celular": string,"consentimiento_id": string,"correo": string | null,"creado_en": string,"documento": string | null,"fecha_nacimiento": string | null,"id": string,"negocio_id": string,"nombre": string,"representante": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "anonimizado"?: boolean,"celular": string,"consentimiento_id": string,"correo"?: string | null,"creado_en"?: string,"documento"?: string | null,"fecha_nacimiento"?: string | null,"id"?: string,"negocio_id": string,"nombre": string,"representante"?: string | null
+                  }
+                  Update: {
+                    "anonimizado"?: boolean,"celular"?: string,"consentimiento_id"?: string,"correo"?: string | null,"creado_en"?: string,"documento"?: string | null,"fecha_nacimiento"?: string | null,"id"?: string,"negocio_id"?: string,"nombre"?: string,"representante"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pacientes_consentimiento_id_fkey"
+      columns: ["consentimiento_id"]
+isOneToOne: false
+      referencedRelation: "consentimientos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pacientes_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"perfiles": {
                   Row: {
                     "activo": boolean,"correo": string,"creado_en": string,"id": string,"negocio_id": string,"nombre": string,"rol": string
@@ -247,6 +317,26 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "perfiles"
       referencedColumns: ["id","negocio_id"]
+    }
+                  ]
+                },"sillones": {
+                  Row: {
+                    "activo": boolean,"id": string,"negocio_id": string,"nombre": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"id"?: string,"negocio_id": string,"nombre": string
+                  }
+                  Update: {
+                    "activo"?: boolean,"id"?: string,"negocio_id"?: string,"nombre"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sillones_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
     }
                   ]
                 },"tratamientos": {
@@ -313,7 +403,10 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "cambiar_estado_perfil":
+            "cambiar_estado_cita":
+{ Args: { "p_estado": string,"p_id": string,"p_motivo"?: string }; Returns: undefined
+                           },
+"cambiar_estado_perfil":
 { Args: { "p_activo": boolean,"p_id": string }; Returns: undefined
                            },
 "cambiar_rol_perfil":
@@ -322,11 +415,27 @@ isOneToOne: false
 "consumir_cuota":
 { Args: { "p_clave": string,"p_limite": number,"p_ventana_segundos": number }; Returns: boolean
                            },
+"crear_cita_panel":
+{ Args: { "p_inicio": string,"p_paciente": string,"p_tratamiento": string }; Returns: string
+                           },
+"crear_paciente":
+{ Args: { "p_celular": string,"p_consentimiento": boolean,"p_correo": string,"p_documento": string,"p_fecha_nacimiento": string,"p_nombre": string,"p_representante": string,"p_version_politica": string }; Returns: string
+                           },
 "crear_perfil_invitado":
 { Args: { "p_correo": string,"p_id": string,"p_nombre": string,"p_rol": string }; Returns: undefined
                            },
 "guardar_tratamiento":
 { Args: { "p_activo": boolean,"p_descripcion": string,"p_duracion_min": number,"p_id": string,"p_nombre": string,"p_precio": number,"p_visible": boolean }; Returns: string
+                           },
+"horarios_disponibles":
+{ Args: { "p_fecha": string,"p_tratamiento": string }; Returns: {
+              "fin": string,"inicio": string,"profesional_id": string,"sillon_id": string
+            }[]
+                           },
+"horarios_web":
+{ Args: { "p_fecha": string,"p_slug": string,"p_tratamiento": string }; Returns: {
+              "inicio": string
+            }[]
                            },
 "limpiar_intentos_login":
 { Args: { "p_correo": string }; Returns: undefined
@@ -351,6 +460,14 @@ isOneToOne: false
                            },
 "registrar_intento_login_fallido":
 { Args: { "p_correo": string }; Returns: string
+                           },
+"reservar_cita_web":
+{ Args: { "p_celular": string,"p_inicio": string,"p_nombre": string,"p_slug": string,"p_tratamiento": string,"p_version_politica": string }; Returns: string
+                           },
+"slots_libres":
+{ Args: { "p_fecha": string,"p_negocio": string,"p_tratamiento": string }; Returns: {
+              "fin": string,"inicio": string,"profesional_id": string,"sillon_id": string
+            }[]
                            },
 "solicitar_contacto":
 { Args: { "p_celular": string,"p_mensaje": string,"p_nombre": string,"p_preferencia": string,"p_slug": string,"p_tratamiento_id": string,"p_version_politica": string }; Returns: boolean

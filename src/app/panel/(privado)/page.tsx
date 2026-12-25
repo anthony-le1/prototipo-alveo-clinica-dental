@@ -11,7 +11,7 @@ export default async function PanelPage() {
     <main className="mx-auto w-full max-w-5xl p-4 sm:p-6">
       <h1 className="font-titulos text-4xl">Hola, {perfil.nombre}</h1>
       <p className="mt-3 max-w-prose text-muted-foreground">
-        El acceso ya funciona. La agenda, los pacientes y los presupuestos se agregan en las
+        Usa la agenda para ver y confirmar citas. Los presupuestos y el odontograma llegan en las
         siguientes fases.
       </p>
     </main>

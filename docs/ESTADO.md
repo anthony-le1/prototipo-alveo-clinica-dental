@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S2 · Sitio y tarifario hecha (S0 y S1 cerradas) (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S3 · Agenda hecha (S0, S1 y S2 cerradas) (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -58,7 +58,22 @@
 - Limpieza programada de `contactos` a los 12 meses (junto con la de S1).
 - Las páginas inexistentes usan el 404 por defecto de Next (con dos layouts raíz hace falta `global-not-found` para personalizarlo).
 
+## S3 · Agenda ✅ (2026-12-25)
+
+- Migración `20261224030000_s3_agenda.sql`: `sillones`, `pacientes` y `citas`. **La regla vive en la base:** dos restricciones de exclusión impiden que un sillón o un profesional tengan dos citas que se crucen (las canceladas no cuentan); si dos personas piden a la vez, solo entra una. Las citas guardan el precio vigente al reservar.
+- Disponibilidad cada 30 min según el horario y la duración del tratamiento; asigna sillón y profesional libres. Con 3 sillones y 2 profesionales (sembrados como en el prototipo), la tercera reserva de la misma hora se rechaza.
+- Sitio: la reserva pasa de «solicitud» a **reserva real** (tratamiento → fecha → hora libre → datos con consentimiento). Queda *pendiente* hasta que la clínica la confirme por WhatsApp. Cuota: 3 reservas por celular y hora.
+- Panel: `/panel/agenda` (por día; estados pendiente → confirmada → atendida / no asistió / cancelada), `/panel/agenda/nueva` y `/panel/pacientes` (menores con representante, consentimiento obligatorio). Recepción y gerencia ven todo; el clínico (2FA) solo sus citas y solo cierra las suyas.
+- Pruebas: `supabase/tests/agenda.sql` (disponibilidad, cruces por sillón y profesional, citas contiguas, cancelar libera, transiciones, permisos por rol, límite por celular). Probado en el navegador: reserva desde el sitio → aparece en la agenda → recepción la confirma; paciente menor sin representante rechazado; cita creada desde el panel.
+- Supuesto sin confirmar (pregunta para el primer cliente): 3 sillones, 2 profesionales, bloques de 30 min, sin buffer entre citas.
+
+## Pendiente de S3 ⚠️
+
+- Recordatorios y confirmación automática por WhatsApp (S6); hoy la clínica confirma a mano.
+- Reprogramar una cita (hoy se cancela y se crea otra); bloqueos por feriados o ausencias del profesional.
+- Elegir profesional o sillón en la reserva web (el sistema asigna). Anonimización de pacientes inactivos (plazo en CUMPLIMIENTO.md, tarea programada pendiente).
+- Las solicitudes de contacto de S2 siguen en `/panel/solicitudes` pero el sitio ya no las genera.
+
 ## Siguiente ⏭️
 
-- **S3 · Agenda** (cuando Anthony lo pida): sillones, disponibilidad y reserva con la regla «dos reservas del mismo espacio: solo entra una» en la base. Aquí se reemplaza la solicitud por la reserva real.
-- Antes de S3: responder las preguntas para el primer cliente de `docs/DECISIONES.md` (sillones y profesionales).
+- **S4 · Pacientes y odontograma demo** (D-15: solo demostración, sin ficha clínica real).

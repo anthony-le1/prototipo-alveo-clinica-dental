@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { dinero } from "@/lib/sitio/datos";
-import { solicitarCita } from "./actions";
+import { horasDisponibles, reservarCita } from "./actions";
 
 type Trat = {
   id: string | null;
@@ -12,43 +12,77 @@ type Trat = {
   duracion_min: number | null;
 };
 
-const FRANJAS = ["Por la mañana", "Por la tarde", "Sin preferencia"];
+const ZONA = "America/Guayaquil";
+
+function fechaIso(d: Date) {
+  return d.toLocaleDateString("en-CA", { timeZone: ZONA }); // AAAA-MM-DD
+}
+
+function hora(iso: string) {
+  return new Date(iso).toLocaleTimeString("es-EC", {
+    timeZone: ZONA,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+}
 
 export function Reserva({ tratamientos }: { tratamientos: Trat[] }) {
   const [paso, setPaso] = useState(1);
   const [trat, setTrat] = useState<Trat | null>(null);
-  const [franja, setFranja] = useState<string | null>(null);
+  const [fecha, setFecha] = useState("");
+  const [horas, setHoras] = useState<string[] | null>(null);
+  const [inicio, setInicio] = useState<string | null>(null);
   const [nombre, setNombre] = useState("");
   const [celular, setCelular] = useState("");
-  const [mensaje, setMensaje] = useState("");
   const [acepta, setAcepta] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pendiente, iniciarTransicion] = useTransition();
+
+  const [manana] = useState(() => fechaIso(new Date(Date.now() + 86_400_000)));
+  const [maximo] = useState(() => fechaIso(new Date(Date.now() + 60 * 86_400_000)));
+
+  function elegirFecha(valor: string) {
+    setFecha(valor);
+    setHoras(null);
+    setError(null);
+    if (!trat?.id || !valor) return;
+    iniciarTransicion(async () => {
+      const r = await horasDisponibles(trat.id as string, valor);
+      if ("error" in r) setError(r.error);
+      else setHoras(r.horas);
+    });
+  }
 
   function enviar(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     iniciarTransicion(async () => {
-      const r = await solicitarCita({
+      const r = await reservarCita({
         nombre,
         celular,
-        tratamientoId: trat?.id ?? null,
-        preferencia: franja ?? "",
-        mensaje,
+        tratamientoId: trat?.id as string,
+        inicio: inicio as string,
         acepta: acepta as true,
       });
-      if ("error" in r) setError(r.error);
-      else setPaso(4);
+      if ("error" in r) {
+        setError(r.error);
+        // Si el horario se ocupó, volvemos a elegir
+        setInicio(null);
+        setPaso(2);
+        elegirFecha(fecha);
+      } else setPaso(4);
     });
   }
 
   function reiniciar() {
     setPaso(1);
     setTrat(null);
-    setFranja(null);
+    setFecha("");
+    setHoras(null);
+    setInicio(null);
     setNombre("");
     setCelular("");
-    setMensaje("");
     setAcepta(false);
   }
 
@@ -59,7 +93,7 @@ export function Reserva({ tratamientos }: { tratamientos: Trat[] }) {
           className="xs"
           style={{ letterSpacing: ".16em", textTransform: "uppercase", color: "var(--ink-soft)" }}
         >
-          Solicitar cita
+          Reservar cita
         </span>
         <span className="bs" aria-hidden="true">
           {[1, 2, 3].map((n) => (
@@ -94,21 +128,46 @@ export function Reserva({ tratamientos }: { tratamientos: Trat[] }) {
 
         {paso === 2 && (
           <div>
-            <h3 style={{ fontSize: "1.25rem", marginBottom: 16 }}>¿Cuándo te viene mejor?</h3>
-            {FRANJAS.map((f) => (
-              <button
-                key={f}
-                type="button"
-                className="opt"
-                aria-pressed={franja === f}
-                onClick={() => {
-                  setFranja(f);
-                  setPaso(3);
-                }}
-              >
-                <span className="t">{f}</span>
-              </button>
-            ))}
+            <h3 style={{ fontSize: "1.25rem", marginBottom: 16 }}>¿Qué día y a qué hora?</h3>
+            <div className="fld">
+              <label htmlFor="r-fecha">Fecha</label>
+              <input
+                id="r-fecha"
+                type="date"
+                min={manana}
+                max={maximo}
+                value={fecha}
+                onChange={(e) => elegirFecha(e.target.value)}
+              />
+            </div>
+            {error && (
+              <p role="alert" style={{ color: "#8C3A2E", marginTop: 12, fontSize: ".875rem" }}>
+                {error}
+              </p>
+            )}
+            {fecha && horas && horas.length === 0 && (
+              <p className="small soft" style={{ marginTop: 16 }}>
+                No hay horarios ese día. Prueba con otra fecha.
+              </p>
+            )}
+            {horas && horas.length > 0 && (
+              <div className="horas" role="group" aria-label="Horas disponibles">
+                {horas.map((h) => (
+                  <button
+                    key={h}
+                    type="button"
+                    className="opt hora"
+                    aria-pressed={inicio === h}
+                    onClick={() => {
+                      setInicio(h);
+                      setPaso(3);
+                    }}
+                  >
+                    {hora(h)}
+                  </button>
+                ))}
+              </div>
+            )}
             <button
               type="button"
               className="lnk small"
@@ -124,7 +183,7 @@ export function Reserva({ tratamientos }: { tratamientos: Trat[] }) {
           <form onSubmit={enviar} noValidate>
             <h3 style={{ fontSize: "1.25rem" }}>Tus datos</h3>
             <p className="small soft" style={{ marginTop: 6 }}>
-              {trat?.nombre} · {franja}
+              {trat?.nombre} · {fecha} {inicio && hora(inicio)}
             </p>
             <div className="fld">
               <label htmlFor="r-nombre">Nombre</label>
@@ -149,16 +208,6 @@ export function Reserva({ tratamientos }: { tratamientos: Trat[] }) {
                 required
               />
             </div>
-            <div className="fld">
-              <label htmlFor="r-msg">Comentario (opcional)</label>
-              <textarea
-                id="r-msg"
-                rows={2}
-                value={mensaje}
-                onChange={(e) => setMensaje(e.target.value)}
-                maxLength={500}
-              />
-            </div>
             <label className="chk">
               <input
                 type="checkbox"
@@ -181,7 +230,7 @@ export function Reserva({ tratamientos }: { tratamientos: Trat[] }) {
             )}
             <div className="row" style={{ marginTop: 24, gap: "1.5rem" }}>
               <button type="submit" className="btn btn-1" disabled={pendiente}>
-                {pendiente ? "Enviando…" : "Enviar solicitud"}
+                {pendiente ? "Reservando…" : "Reservar cita"}
               </button>
               <button type="button" className="lnk small" onClick={() => setPaso(2)}>
                 ← Atrás
@@ -193,13 +242,13 @@ export function Reserva({ tratamientos }: { tratamientos: Trat[] }) {
         {paso === 4 && (
           <div className="done" role="status">
             <div className="mk" />
-            <h3>Solicitud enviada</h3>
+            <h3>Cita reservada</h3>
             <p className="soft" style={{ margin: "12px auto 24px" }}>
-              La clínica te escribirá por WhatsApp para confirmar el horario de tu{" "}
-              {trat?.nombre?.toLowerCase()}.
+              Tu {trat?.nombre?.toLowerCase()} quedó apartada para el {fecha} a las{" "}
+              {inicio && hora(inicio)}. La clínica te escribirá por WhatsApp para confirmarla.
             </p>
             <button type="button" className="btn btn-2 btn-s" onClick={reiniciar}>
-              Nueva solicitud
+              Nueva reserva
             </button>
           </div>
         )}

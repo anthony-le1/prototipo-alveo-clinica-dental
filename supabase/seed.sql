@@ -61,3 +61,12 @@ insert into profesionales (negocio_id, nombre, especialidad) values
 insert into horario_atencion (negocio_id, dia_semana, abre, cierra)
 select '11111111-1111-1111-1111-111111111111', d, '09:00', case when d = 6 then '13:00'::time else '18:00'::time end
 from generate_series(1, 6) as d;
+
+-- Agenda: 3 sillones como en el prototipo; el clínico demo atiende como Dra. Vega
+insert into sillones (negocio_id, nombre) values
+  ('11111111-1111-1111-1111-111111111111', 'Sillón 1'),
+  ('11111111-1111-1111-1111-111111111111', 'Sillón 2'),
+  ('11111111-1111-1111-1111-111111111111', 'Sillón 3');
+
+update profesionales set perfil_id = (select id from perfiles where correo = 'clinico@alveo-demo.test')
+where nombre = 'Dra. Vega';
